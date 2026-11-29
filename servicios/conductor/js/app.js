@@ -279,7 +279,9 @@ const App = {
         const getConsentDecision = () => {
             try {
                 const consent = JSON.parse(localStorage.getItem(consentKey));
-                return consent && (consent.decision === granted || consent.decision === denied)
+                return consent && (consent.decision === denied ||
+                    (consent.decision === granted &&
+                        (consent.scope === "minimum" || consent.scope === "all")))
                     ? consent.decision
                     : null;
             } catch (error) {
@@ -288,10 +290,11 @@ const App = {
             }
         };
 
-        const saveConsentDecision = (decision) => {
+        const saveConsentDecision = (decision, scope) => {
             try {
                 localStorage.setItem(consentKey, JSON.stringify({
                     decision: decision,
+                    scope: scope,
                     timestamp: Date.now()
                 }));
             } catch (error) {
@@ -312,7 +315,10 @@ const App = {
             };
             window.gtag("js", new Date());
             window.gtag("consent", "update", {
-                analytics_storage: "granted"
+                analytics_storage: "granted",
+                ad_storage: "granted",
+                ad_user_data: "granted",
+                ad_personalization: "granted"
             });
 
             const script = document.createElement("script");
@@ -340,8 +346,8 @@ const App = {
             setTimeout(() => banner.classList.add("visible"), 300);
         }
 
-        window.aceptarCookies = () => {
-            saveConsentDecision(granted);
+        window.aceptarCookies = (scope) => {
+            saveConsentDecision(granted, scope || "all");
             banner.classList.remove("visible");
             loadGoogleTagManager();
             setTimeout(() => window.location.reload(), 200);

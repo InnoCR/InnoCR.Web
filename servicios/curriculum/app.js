@@ -317,7 +317,9 @@ function getConsentDecision() {
         const raw = localStorage.getItem(key);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        return (parsed && (parsed.decision === COOKIE_CONSENT.GRANTED || parsed.decision === COOKIE_CONSENT.DENIED))
+        return (parsed && (parsed.decision === COOKIE_CONSENT.DENIED ||
+            (parsed.decision === COOKIE_CONSENT.GRANTED &&
+                (parsed.scope === 'minimum' || parsed.scope === 'all'))))
             ? parsed.decision
             : null;
     } catch (e) {
@@ -326,13 +328,14 @@ function getConsentDecision() {
 }
 
 // Guarda la decisión
-function saveConsentDecision(decision) {
+function saveConsentDecision(decision, scope) {
     try {
         const key = (typeof CONFIG !== 'undefined' && CONFIG.analytics && CONFIG.analytics.ls_key_consent)
             ? CONFIG.analytics.ls_key_consent
             : 'innocr_cookies_consent_v1';
         localStorage.setItem(key, JSON.stringify({
             decision: decision,
+            scope: scope,
             timestamp: Date.now()
         }));
     } catch (e) {
@@ -357,7 +360,10 @@ function cargarGTM() {
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('consent', 'update', {
-        analytics_storage: 'granted'
+        analytics_storage: 'granted',
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
     });
 
     // Inyectar el script de GTM
@@ -383,8 +389,8 @@ function mostrarCookieBanner() {
 }
 
 // Se llama al hacer clic en "Aceptar todo"
-function aceptarCookies() {
-    saveConsentDecision(COOKIE_CONSENT.GRANTED);
+function aceptarCookies(scope = 'all') {
+    saveConsentDecision(COOKIE_CONSENT.GRANTED, scope);
 
     const banner = document.getElementById('cookie-banner');
     if (banner) banner.classList.remove('visible');

@@ -956,6 +956,32 @@ textarea:focus {
     transition: transform 0.3s ease;
 }
 
+.cookie-btn-cerrar {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #E2E8F0;
+    font: inherit;
+    font-size: 13px;
+    line-height: 22px;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.cookie-btn-cerrar:hover {
+    opacity: 1;
+}
+
+.cookie-btn-cerrar:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
 .cookie-banner.visible {
     transform: translateY(0);
 }
@@ -972,6 +998,7 @@ textarea:focus {
     font-size: 14px;
     line-height: 1.5;
     color: #E2E8F0;
+    padding-right: 24px;
 }
 
 .cookie-banner-texto a {
@@ -1011,6 +1038,16 @@ textarea:focus {
 
 .cookie-btn-aceptar:hover {
     background: #1EBE5A;
+}
+
+.cookie-btn-minimo {
+    background: transparent;
+    color: #E2E8F0;
+    border: 1.5px solid rgba(226, 232, 240, 0.4);
+}
+
+.cookie-btn-minimo:hover {
+    background: rgba(226, 232, 240, 0.1);
 }
 
 .cookie-btn-rechazar {

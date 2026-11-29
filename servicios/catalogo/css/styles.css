@@ -596,6 +596,32 @@
             transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
         }
 
+        .cookie-btn-cerrar {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--texto-suave);
+            font: inherit;
+            font-size: 13px;
+            line-height: 22px;
+            cursor: pointer;
+            opacity: .7;
+        }
+
+        .cookie-btn-cerrar:hover {
+            opacity: 1;
+        }
+
+        .cookie-btn-cerrar:focus-visible {
+            outline: 2px solid var(--acento);
+            outline-offset: 2px;
+        }
+
         .cookie-banner.visible {
             opacity: 1;
             visibility: visible;
@@ -605,6 +631,7 @@
         .cookie-banner p {
             margin: 0;
             font-size: 14px;
+            padding-right: 24px;
         }
 
         .cookie-banner a {
@@ -648,6 +675,16 @@
         .cookie-banner-botones .cookie-btn-aceptar:hover,
         .modal-boton-primario:hover {
             background: #172554;
+        }
+
+        .cookie-banner-botones .cookie-btn-minimo {
+            border-color: var(--borde);
+            color: var(--texto);
+            background: #fff;
+        }
+
+        .cookie-banner-botones .cookie-btn-minimo:hover {
+            background: var(--fondo-suave);
         }
 
         .estado-cookies {

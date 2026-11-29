@@ -413,6 +413,32 @@
             transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
         }
 
+        .cookie-btn-cerrar {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--texto-suave);
+            font: inherit;
+            font-size: 13px;
+            line-height: 22px;
+            cursor: pointer;
+            opacity: .7;
+        }
+
+        .cookie-btn-cerrar:hover {
+            opacity: 1;
+        }
+
+        .cookie-btn-cerrar:focus-visible {
+            outline: 2px solid var(--acento);
+            outline-offset: 2px;
+        }
+
         .cookie-banner.visible {
             opacity: 1;
             visibility: visible;
@@ -423,6 +449,7 @@
             margin: 0;
             color: var(--texto);
             font-size: 14px;
+            padding-right: 24px;
         }
 
         .cookie-banner a {
@@ -462,6 +489,16 @@
             border-color: var(--secundario);
             color: #fff;
             background: var(--secundario);
+        }
+
+        .cookie-banner-botones .cookie-btn-minimo {
+            border-color: var(--borde);
+            color: var(--texto);
+            background: #fff;
+        }
+
+        .cookie-banner-botones .cookie-btn-minimo:hover {
+            background: var(--fondo-suave);
         }
 
         .cookie-banner-botones .cookie-btn-aceptar:hover {
@@ -753,13 +790,13 @@
 
     <section class="cookie-banner" id="cookie-banner" role="region" aria-label="Preferencias de cookies"
         aria-hidden="true">
+        <button class="cookie-btn-cerrar" id="rechazar-cookies" type="button" aria-label="Rechazar cookies">×</button>
         <p>
-            Usamos cookies analíticas de Google Analytics, a través de Google Tag Manager, para entender cómo se usa
-            este sitio. Solo se activan si aceptas.
+            Utilizamos cookies para mejorar nuestro sitio web y la experiencia del usuario.
             <a href="#politica-cookies" id="ver-politica-cookies">Más información</a>
         </p>
         <div class="cookie-banner-botones">
-            <button class="cookie-btn-rechazar" id="rechazar-cookies" type="button">Rechazar</button>
+            <button class="cookie-btn-minimo" id="aceptar-minimo-cookies" type="button">Aceptar lo mínimo</button>
             <button class="cookie-btn-aceptar" id="aceptar-cookies" type="button">Aceptar todo</button>
         </div>
     </section>
@@ -797,7 +834,9 @@
         function getConsentDecision() {
             try {
                 const consent = JSON.parse(localStorage.getItem(CONSENT_KEY));
-                return consent && (consent.decision === CONSENT_GRANTED || consent.decision === CONSENT_DENIED)
+                return consent && (consent.decision === CONSENT_DENIED ||
+                    (consent.decision === CONSENT_GRANTED &&
+                        (consent.scope === "minimum" || consent.scope === "all")))
                     ? consent.decision
                     : null;
             } catch (error) {
@@ -806,10 +845,11 @@
             }
         }
 
-        function saveConsentDecision(decision) {
+        function saveConsentDecision(decision, scope) {
             try {
                 localStorage.setItem(CONSENT_KEY, JSON.stringify({
                     decision: decision,
+                    scope: scope,
                     timestamp: Date.now()
                 }));
             } catch (error) {
@@ -826,7 +866,10 @@
             };
             window.gtag("js", new Date());
             window.gtag("consent", "update", {
-                analytics_storage: "granted"
+                analytics_storage: "granted",
+                ad_storage: "granted",
+                ad_user_data: "granted",
+                ad_personalization: "granted"
             });
 
             const script = document.createElement("script");
@@ -850,8 +893,8 @@
             }, 300);
         }
 
-        function acceptCookies() {
-            saveConsentDecision(CONSENT_GRANTED);
+        function acceptCookies(scope) {
+            saveConsentDecision(CONSENT_GRANTED, scope);
             hideCookieBanner();
             loadGoogleTagManager();
             window.setTimeout(function () {
@@ -878,7 +921,12 @@
             if (previousFocus) previousFocus.focus();
         }
 
-        document.getElementById("aceptar-cookies").addEventListener("click", acceptCookies);
+        document.getElementById("aceptar-minimo-cookies").addEventListener("click", function () {
+            acceptCookies("minimum");
+        });
+        document.getElementById("aceptar-cookies").addEventListener("click", function () {
+            acceptCookies("all");
+        });
         document.getElementById("rechazar-cookies").addEventListener("click", rejectCookies);
         document.getElementById("abrir-modal-cookies").addEventListener("click", openCookiePolicy);
         document.getElementById("ver-politica-cookies").addEventListener("click", openCookiePolicy);

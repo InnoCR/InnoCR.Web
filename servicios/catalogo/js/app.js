@@ -926,7 +926,9 @@
             function getConsentDecision() {
                 try {
                     const consent = JSON.parse(window.localStorage.getItem(CONSENT_KEY));
-                    return consent && (consent.decision === "granted" || consent.decision === "denied")
+                    return consent && (consent.decision === "denied" ||
+                        (consent.decision === "granted" &&
+                            (consent.scope === "minimum" || consent.scope === "all")))
                         ? consent.decision
                         : null;
                 } catch (error) {
@@ -937,10 +939,11 @@
                 }
             }
 
-            function saveConsentDecision(decision) {
+            function saveConsentDecision(decision, scope) {
                 try {
                     window.localStorage.setItem(CONSENT_KEY, JSON.stringify({
                         decision: decision,
+                        scope: scope,
                         timestamp: Date.now()
                     }));
                     return true;
@@ -1055,8 +1058,15 @@
                 showCookieBanner();
             });
             document.getElementById("confirmar-nuevo-catalogo").addEventListener("click", startNewCatalog);
+            document.getElementById("aceptar-minimo-cookies").addEventListener("click", function () {
+                if (!saveConsentDecision("granted", "minimum")) return;
+                cookieStatus.textContent = "";
+                cookieStatus.classList.remove("error");
+                hideCookieBanner();
+                loadGoogleTagManager();
+            });
             document.getElementById("aceptar-cookies").addEventListener("click", function () {
-                if (!saveConsentDecision("granted")) return;
+                if (!saveConsentDecision("granted", "all")) return;
                 cookieStatus.textContent = "";
                 cookieStatus.classList.remove("error");
                 hideCookieBanner();

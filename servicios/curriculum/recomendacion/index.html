@@ -289,15 +289,16 @@
 
         <!-- BANNER DE COOKIES -->
         <div id="cookie-banner" class="cookie-banner">
+            <button class="cookie-btn-cerrar" type="button" aria-label="Rechazar cookies"
+                onclick="rechazarCookies()">×</button>
             <div class="cookie-banner-contenido">
                 <p class="cookie-banner-texto">
-                    Usamos cookies para analizar cómo navegas y mejorar tu experiencia. Puedes aceptar o rechazar su
-                    uso.
+                    Utilizamos cookies para mejorar nuestro sitio web y la experiencia del usuario.
                     <a href="#" onclick="abrirModalCookies(); return false;">Más información</a>
                 </p>
                 <div class="cookie-banner-botones">
-                    <button class="cookie-btn cookie-btn-rechazar" onclick="rechazarCookies()">Rechazar</button>
-                    <button class="cookie-btn cookie-btn-aceptar" onclick="aceptarCookies()">Aceptar todo</button>
+                    <button class="cookie-btn cookie-btn-minimo" onclick="aceptarCookies('minimum')" type="button">Aceptar lo mínimo</button>
+                    <button class="cookie-btn cookie-btn-aceptar" onclick="aceptarCookies('all')" type="button">Aceptar todo</button>
                 </div>
             </div>
         </div>
