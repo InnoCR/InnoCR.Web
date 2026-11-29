@@ -128,10 +128,9 @@
     }
 
     function buildProductWhatsAppUrl(phone, product) {
-        const message = "Hola, quisiera consultar por este producto de su catálogo.\n\n"
+        const message = "Hola, me interesa este producto. ¿Podrían compartirme más información?\n\n"
             + "Código: " + product.code + "\n"
-            + "Producto: " + product.name + "\n"
-            + "Descripción: " + product.description;
+            + "Producto: " + product.name;
         return buildWhatsAppUrl(phone, message);
     }
 

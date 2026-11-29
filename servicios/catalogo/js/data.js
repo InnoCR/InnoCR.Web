@@ -18,7 +18,7 @@
             acceptedTypes: Object.freeze(["image/jpeg", "image/png", "image/webp"])
         }),
         pdf: Object.freeze({
-            productsPerPage: 2
+            productsPerPage: 4
         }),
         promotion: Object.freeze({
             createCatalogUrl: "https://innocr.com/servicios/catalogo",
