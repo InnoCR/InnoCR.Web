@@ -7,7 +7,7 @@
     <meta name="google-adsense-account" content="ca-pub-9706372539729811">
     <meta name="theme-color" content="#0F172A">
     <meta name="description"
-        content="Conoce los servicios de InnoCR: soluciones para conductores, currículums profesionales y emprendedores en Costa Rica.">
+        content="Conoce los servicios de InnoCR: conductores, currículums, emprendedores, catálogos PDF y enlaces de WhatsApp en Costa Rica.">
     <meta property="og:title" content="Servicios InnoCR | Soluciones para avanzar">
     <meta property="og:description"
         content="Encuentra el servicio de InnoCR que necesitas: conductor, currículum o emprendedor.">
@@ -192,7 +192,7 @@
 
         .rejilla-servicios {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
         }
 
@@ -248,8 +248,17 @@
             height: 26px;
         }
 
+        .categoria-servicio {
+            margin-top: 18px;
+            color: var(--texto-suave);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+        }
+
         .tarjeta-servicio h3 {
-            margin: 20px 0 7px;
+            margin: 6px 0 7px;
             color: var(--primario);
             font-size: 20px;
             font-weight: 750;
@@ -336,6 +345,86 @@
         .boton-whatsapp svg {
             width: 19px;
             height: 19px;
+        }
+
+        .franja-buzon {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 52px;
+            padding: 28px;
+            border: 1px solid #FED7AA;
+            border-radius: var(--radio);
+            background: linear-gradient(135deg, #FFF7ED, #FFFFFF);
+        }
+
+        .franja-buzon-contenido {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .franja-buzon-icono {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 14px;
+            color: #C2410C;
+            background: #FFEDD5;
+        }
+
+        .franja-buzon-icono svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .franja-buzon h2 {
+            margin: 0;
+            color: var(--primario);
+            font-size: 18px;
+        }
+
+        .franja-buzon p {
+            margin: 4px 0 0;
+            color: var(--texto-suave);
+            font-size: 14px;
+        }
+
+        .boton-buzon {
+            display: inline-flex;
+            min-height: 46px;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 0 18px;
+            border: 1.5px solid var(--secundario);
+            border-radius: 10px;
+            color: var(--secundario);
+            background: var(--fondo);
+            font-size: 14px;
+            font-weight: 750;
+            text-decoration: none;
+            transition: color .2s ease, background .2s ease, transform .2s ease;
+        }
+
+        .boton-buzon:hover {
+            color: #fff;
+            background: var(--secundario);
+            transform: translateY(-1px);
+        }
+
+        .boton-buzon:focus-visible {
+            outline: 3px solid var(--acento);
+            outline-offset: 3px;
+        }
+
+        .boton-buzon svg {
+            width: 18px;
+            height: 18px;
         }
 
         footer {
@@ -615,6 +704,17 @@
                 padding: 21px;
             }
 
+            .franja-buzon {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                margin-bottom: 38px;
+                padding: 21px;
+            }
+
+            .boton-buzon {
+                width: 100%;
+            }
+
             .boton-whatsapp {
                 width: 100%;
             }
@@ -665,7 +765,7 @@
             </div>
 
             <div class="rejilla-servicios">
-                <a class="tarjeta-servicio" href="curriculum/index.html">
+                <!-- <a class="tarjeta-servicio" href="curriculum/index.html">
                     <span class="icono">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -673,6 +773,7 @@
                             <path d="M14 2v6h6M8 13h8m-8 4h8" />
                         </svg>
                     </span>
+                    <span class="categoria-servicio">Crecimiento profesional</span>
                     <h3>Currículum</h3>
                     <p>Prepara tu currículum o una carta de recomendación lista para compartir.</p>
                     <span class="tarjeta-accion">
@@ -682,7 +783,7 @@
                             <path d="M5 12h14m-7-7 7 7-7 7" />
                         </svg>
                     </span>
-                </a>
+                </a> -->
 
                 <a class="tarjeta-servicio" href="conductor/index.html">
                     <span class="icono">
@@ -694,6 +795,7 @@
                             <circle cx="16.5" cy="14.5" r="1" />
                         </svg>
                     </span>
+                    <span class="categoria-servicio">Trámites</span>
                     <h3>Conductor</h3>
                     <p>Trámites y servicios para conductores o futuros conductores en Costa Rica, coordinados de forma sencilla.</p>
                     <span class="tarjeta-accion">
@@ -712,10 +814,31 @@
                             <path d="M3 21h18M5 21V7l8-4v18m0-12h6v12M8 9v.01M8 12v.01M8 15v.01m6-1h2m-2 3h2" />
                         </svg>
                     </span>
+                    <span class="categoria-servicio">Gestión de negocio</span>
                     <h3>Emprendedor</h3>
                     <p>Herramientas y asesoría para impulsar tu negocio, desde facturación hasta presencia web.</p>
                     <span class="tarjeta-accion">
                         Impulsar mi negocio
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14m-7-7 7 7-7 7" />
+                        </svg>
+                    </span>
+                </a>
+
+                <a class="tarjeta-servicio" href="catalogo/index.html">
+                    <span class="icono">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 3h12l4 4v14H4z" />
+                            <path d="M16 3v5h5M8 13h8M8 17h8" />
+                        </svg>
+                    </span>
+                    <span class="categoria-servicio">Ventas y catálogo</span>
+                    <h3>Catálogo PDF</h3>
+                    <p>Crea un catálogo con tus productos, precios y contacto directo por WhatsApp.</p>
+                    <span class="tarjeta-accion">
+                        Crear mi catálogo
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 12h14m-7-7 7 7-7 7" />
@@ -731,8 +854,9 @@
                             <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71" />
                         </svg>
                     </span>
+                    <span class="categoria-servicio">Comunicación directa</span>
                     <h3>Enlaces de WhatsApp</h3>
-                    <p>Crea un enlace con tu número y un mensaje listo para compartir con tus clientes.</p>
+                    <p>Crea un enlace con tu número y un mensaje listo para compartir con tus amigos o clientes.</p>
                     <span class="tarjeta-accion">
                         Crear mi enlace
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -757,6 +881,29 @@
                 Escribir por WhatsApp
             </a>
         </section>
+
+        <!-- <section class="pagina franja-buzon" aria-labelledby="titulo-buzon">
+            <div class="franja-buzon-contenido">
+                <span class="franja-buzon-icono" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a4 4 0 0 1-4 4H8l-5 3v-15a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z" />
+                        <path d="M8 9h8M8 13h5" />
+                    </svg>
+                </span>
+                <div>
+                    <h2 id="titulo-buzon">Tu opinión es importante para nosotros</h2>
+                    <p>Cuéntanos qué podemos mejorar, qué te ha gustado o qué servicio te gustaría ver.</p>
+                </div>
+            </div>
+            <a class="boton-buzon" href="buzon/index.html">
+                Abrir buzón de sugerencias
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+            </a>
+        </section> -->
     </main>
 
     <footer class="pagina">

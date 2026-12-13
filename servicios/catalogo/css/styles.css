@@ -48,19 +48,24 @@
         }
 
         .barra-navegacion {
+            position: relative;
             display: flex;
             min-height: 76px;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
             gap: 20px;
         }
 
         .marca {
+            position: absolute;
+            left: 50%;
             color: var(--primario);
             font-size: 24px;
             font-weight: 850;
             letter-spacing: -.8px;
             text-decoration: none;
+            transform: translateX(-50%);
+            white-space: nowrap;
         }
 
         .marca span {
@@ -68,13 +73,29 @@
         }
 
         .volver {
+            display: inline-flex;
+            align-items: center;
+            position: absolute;
+            left: 0;
+            min-height: 38px;
+            padding: 7px 12px;
             color: var(--secundario);
             font-size: 14px;
             font-weight: 700;
             text-decoration: none;
+            border: 1px solid var(--borde);
+            border-radius: 999px;
+            background: var(--fondo);
+            transition: color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease;
         }
 
-        .volver:hover,
+        .volver:hover {
+            color: #fff;
+            border-color: var(--secundario);
+            background: var(--secundario);
+            transform: translateY(-1px);
+        }
+
         .enlace-cookies:hover {
             text-decoration: underline;
             text-underline-offset: 3px;
@@ -769,11 +790,26 @@
             }
 
             .barra-navegacion {
-                min-height: 66px;
+                display: grid;
+                min-height: 0;
+                grid-template-columns: 1fr;
+                justify-items: center;
+                gap: 4px;
+                padding: 8px 0 12px;
             }
 
             .marca {
+                position: static;
+                grid-row: 2;
                 font-size: 21px;
+                transform: none;
+            }
+
+            .volver {
+                position: static;
+                grid-row: 1;
+                justify-self: start;
+                font-size: 13px;
             }
 
             .hero {

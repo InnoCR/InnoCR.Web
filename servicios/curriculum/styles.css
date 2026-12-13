@@ -92,6 +92,66 @@ body {
     z-index: 10;
 }
 
+.pagina {
+    width: min(100% - 40px, 920px);
+    margin: 0 auto;
+}
+
+.barra-navegacion {
+    position: relative;
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    justify-content: center;
+}
+
+.marca,
+.volver {
+    text-decoration: none;
+}
+
+.marca {
+    position: absolute;
+    left: 50%;
+    color: var(--primario);
+    font-size: 24px;
+    font-weight: 850;
+    letter-spacing: -.8px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.marca span {
+    color: var(--acento);
+}
+
+.volver {
+    position: absolute;
+    left: 0;
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    padding: 7px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    color: var(--secundario);
+    background: var(--fondo);
+    font-size: 14px;
+    font-weight: 750;
+    transition: all .2s ease;
+}
+
+.volver:hover {
+    border-color: var(--secundario);
+    color: #fff;
+    background: var(--secundario);
+}
+
+.volver:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
+}
+
 .logo {
     color: var(--primario);
     font-size: 26px;
@@ -123,16 +183,29 @@ body {
 .cabecera-volver {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    color: var(--texto-suave);
+    gap: 8px;
+    min-height: 38px;
+    padding: 7px 12px;
+    color: var(--texto);
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
     margin-bottom: 8px;
+    background: var(--fondo-suave);
+    border: 1.5px solid var(--borde);
+    border-radius: 999px;
+    transition: all 0.2s;
 }
 
 .cabecera-volver:hover {
-    color: var(--secundario);
+    color: #fff;
+    background: var(--secundario);
+    border-color: var(--secundario);
+}
+
+.cabecera-volver:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
 }
 
 .cabecera-volver i {
@@ -598,30 +671,6 @@ textarea {
 .tarjeta-servicio .btn-primario {
     width: 100%;
     pointer-events: none;
-}
-
-/* Tag informativo del pago */
-.tag-pago {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: rgba(16, 185, 129, 0.10);
-    border: 1px solid rgba(16, 185, 129, 0.25);
-    color: #059669;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 10px 16px;
-    border-radius: var(--radio-sm);
-    margin: 0 auto 20px;
-    max-width: 420px;
-    text-align: center;
-    line-height: 1.4;
-}
-
-.tag-pago i {
-    font-size: 16px;
-    flex-shrink: 0;
 }
 
 /* Botón "¿Tienes dudas?" — pill centrado */
@@ -1196,6 +1245,33 @@ textarea {
 @media (max-width: 640px) {
     #app {
         box-shadow: none;
+    }
+
+    .pagina {
+        width: min(100% - 28px, 920px);
+    }
+
+    .barra-navegacion {
+        display: grid;
+        min-height: 0;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 4px;
+        padding: 8px 0 12px;
+    }
+
+    .marca {
+        position: static;
+        grid-row: 2;
+        font-size: 21px;
+        transform: none;
+    }
+
+    .volver {
+        position: static;
+        grid-row: 1;
+        justify-self: start;
+        font-size: 13px;
     }
 
     .contenido {
