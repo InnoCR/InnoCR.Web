@@ -101,11 +101,10 @@ const Utils = {
        9. Verificar si un valor de campo está vacío
        Útil para validaciones de formulario.
        -------------------------------------------- */
-    estaVacio(valor, tipoCampo) {
+    estaVacio(valor) {
         if (valor === undefined || valor === null) return true;
         if (typeof valor === "string" && valor.trim() === "") return true;
         if (Array.isArray(valor) && valor.length === 0) return true;
-        if (tipoCampo === "checkbox-legal" && valor !== true) return true;
         return false;
     },
 

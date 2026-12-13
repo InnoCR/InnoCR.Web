@@ -71,21 +71,16 @@ const CONFIG = {
                         {
                             id: 4, clave: "cedula", tipo: "text",
                             label: "Cédula", requerido: true, placeholder: "000000000"
-                        },
-                        {
-                            id: 5, clave: "legal", tipo: "checkbox-legal",
-                            label: "Entiendo que el costo oficial del entero es ₡5.000 y que InnoCR cobra ₡1.000 por gestión.",
-                            requerido: true
                         }
                     ],
-                    mensajeWhatsApp: "Hola, quiero pagar entero(s) de prueba {tipoPrueba}{licencias}. Mi nombre es {nombre} y mi cédula es {cedula}. El total según la página es {total}."
+                    mensajeWhatsApp: "Hola, quiero pagar un entero de prueba: {tipoPrueba}{licencias}. Mi nombre es {nombre} y mi cédula es {cedula}."
                 },
 
                 // ---------- RESÚMENES ----------
                 {
                     id: 2,
                     titulo: "Resúmenes de Estudio",
-                    descripcion: "Basados en el manual oficial para Carro, Moto y Turismo",
+                    descripcion: "Basados en el manual oficial para Carro, Moto y Transporte Público",
                     tag: "Prueba teórica",
                     icono: "fa-solid fa-book-open",
                     activo: true,
@@ -97,13 +92,8 @@ const CONFIG = {
                             label: "¿Qué resumen querés?", requerido: true, multiple: true,
                             opciones: "tiposVehiculo"
                         },
-                        {
-                            id: 2, clave: "legal", tipo: "checkbox-legal",
-                            label: "Entiendo que este material es un resumen de estudio basado en el manual oficial y no lo sustituye.",
-                            requerido: true
-                        }
                     ],
-                    mensajeWhatsApp: "Hola, quiero el resumen de estudio para {vehiculos}. El total según la página es {total}."
+                    mensajeWhatsApp: "Hola, quiero el resumen de estudio para {vehiculos}."
                 },
 
                 // ---------- DICTAMEN ----------
@@ -113,7 +103,7 @@ const CONFIG = {
                     descripcion: "Coordinamos la cita con el doctor responsable.",
                     tag: "Disponible en Cañas, Guanacaste",
                     icono: "fa-solid fa-stethoscope",
-                    activo: true,
+                    activo: false,
                     seleccion: "unica",
                     precio: { oficial: null, gestion: 2000, feeUnico: true },
                     campos: [
@@ -139,13 +129,8 @@ const CONFIG = {
                                 { id: 3, nombre: "Otro" }
                             ]
                         },
-                        {
-                            id: 5, clave: "legal", tipo: "checkbox-legal",
-                            label: "Entiendo que InnoCR coordina la cita con el doctor responsable, quien aplica sus propios criterios médicos.",
-                            requerido: true
-                        }
                     ],
-                    mensajeWhatsApp: "Hola, quiero coordinar mi dictamen médico en {sede}. Mi nombre es {nombre} y mi cédula es {cedula}. Motivo: {motivo}. El total según la página es {total}. Entiendo que la cita la coordina el doctor responsable."
+                    mensajeWhatsApp: "Hola, quiero coordinar mi dictamen médico en {sede}. Mi nombre es {nombre} y mi cédula es {cedula}. Motivo: {motivo}. Entiendo que la cita la coordina el doctor responsable."
                 },
 
                 // ---------- TRASPASO (MULTIPASO) ----------
@@ -155,7 +140,7 @@ const CONFIG = {
                     descripcion: "Coordinamos con un abogado para el traspaso.",
                     tag: "Disponible en Cañas, Guanacaste",
                     icono: "fa-solid fa-file-signature",
-                    activo: true,
+                    activo: false,
                     seleccion: "unica",
                     multipaso: true,
                     precio: { oficial: null, gestion: 2000, feeUnico: true },
@@ -212,12 +197,7 @@ const CONFIG = {
                                     ]
                                 },
                                 { id: 11, clave: "compradorProfesion", tipo: "text", label: "Profesión del comprador", requerido: true, placeholder: "Profesión" },
-                                { id: 12, clave: "compradorDireccion", tipo: "text", label: "Dirección del comprador", requerido: true, placeholder: "Dirección" },
-                                {
-                                    id: 13, clave: "legal", tipo: "checkbox-legal",
-                                    label: "Entiendo que InnoCR coordina con un abogado, quien aplica sus propios criterios legales y honorarios.",
-                                    requerido: true
-                                }
+                                { id: 12, clave: "compradorDireccion", tipo: "text", label: "Dirección del comprador", requerido: true, placeholder: "Dirección" }
                             ]
                         }
                     ],
@@ -239,7 +219,7 @@ const CONFIG = {
                     id: 1,
                     titulo: "Tipos de Licencia",
                     descripcion: "Conocé las licencias A1, A2, B1 y más.",
-                    tag: "Gratis",
+                    tag: "Licencias",
                     icono: "fa-solid fa-id-card",
                     tipoModal: "licencias"
                 },
@@ -247,9 +227,17 @@ const CONFIG = {
                     id: 2,
                     titulo: "Tipos de Placa",
                     descripcion: "Particular, taxi, autobús y más.",
-                    tag: "Gratis",
+                    tag: "Placas",
                     icono: "fa-solid fa-car",
                     tipoModal: "placas"
+                },
+                {
+                    id: 3,
+                    titulo: "Transporte Público",
+                    descripcion: "Inscripción para autobuses, busetas y microbuses.",
+                    tag: "Curso C-2",
+                    icono: "fa-solid fa-bus",
+                    tipoModal: "cursoTransporte"
                 }
             ]
         },
@@ -264,31 +252,45 @@ const CONFIG = {
             items: [
                 {
                     id: 1,
+                    nombre: "Usuario COSEVI",
+                    entidad: "COSEVI",
+                    url: "https://servicios.educacionvial.go.cr/Formularios/IngresarCuenta",
+                    descripcion: "Ingresá a tu cuenta para trámites en línea."
+                },
+                {
+                    id: 2,
+                    nombre: "Citas de Licencia",
+                    entidad: "BCR",
+                    url: "https://bcrcita.bancobcr.com/citas/Home/",
+                    descripcion: "Agendá cita para renovación o primera licencia."
+                },
+                {
+                    id: 3,
                     nombre: "Citas Inspección Vehicular",
                     entidad: "DEKRA",
                     url: "https://booking.dekra.com/book/customer-retail/CR",
                     descripcion: "Agendá tu Revisión Técnica Vehicular."
                 },
                 {
-                    id: 2,
+                    id: 4,
                     nombre: "Consulta de Marchamo",
                     entidad: "INS",
                     url: "https://marchamo.grupoins.com/",
                     descripcion: "Consultá y pagá el derecho de circulación."
                 },
                 {
-                    id: 3,
-                    nombre: "Mi Usuario COSEVI",
+                    id: 5,
+                    nombre: "Consulta de Infracciones",
                     entidad: "COSEVI",
-                    url: "https://servicios.educacionvial.go.cr/Formularios/IngresarCuenta",
-                    descripcion: "Ingresá a tu cuenta para trámites en línea."
+                    url: "https://www.csv.go.cr/consulta-infracciones-publica",
+                    descripcion: "Consultá las infracciones de tránsito."
                 },
                 {
-                    id: 4,
-                    nombre: "Citas de Licencia",
-                    entidad: "BCR",
-                    url: "https://bcrcita.bancobcr.com/citas/Home/",
-                    descripcion: "Agendá cita para renovación o primera licencia."
+                    id: 6,
+                    nombre: "Consejo de Transporte Público",
+                    entidad: "CTP",
+                    url: "https://www.ctp.go.cr/",
+                    descripcion: "Consulte la información sobre el Transporte Público"
                 }
             ]
         }
@@ -308,7 +310,7 @@ const CONFIG = {
         { id: 6, nombre: "B3", descripcion: "Vehículos de todo peso excepto articulados. Requiere 3 años con licencia B o C y ser mayor de 22 años" },
         { id: 7, nombre: "B4", descripcion: "Vehículos de todo peso incluyendo articulados. Requiere curso especial" },
         { id: 8, nombre: "C1", descripcion: "Taxis. Requiere licencia B con 3 años y curso de transporte público" },
-        { id: 9, nombre: "C2", descripcion: "Autobuses, busetas y microbuses. Requiere licencia B con 3 años y curso de transporte público" },
+        { id: 9, nombre: "C2", descripcion: "Autobuses, busetas y microbuses. Requiere licencia B con 3 años y el Curso de Transporte Público C-2 (pago previo, inscripción por correo o en sede del CTP)" },
         { id: 10, nombre: "D1", descripcion: "Tractores de llantas" },
         { id: 11, nombre: "D2", descripcion: "Tractores de oruga" },
         { id: 12, nombre: "D3", descripcion: "Otro equipo especial" },
@@ -319,8 +321,26 @@ const CONFIG = {
     tiposVehiculo: [
         { id: 1, nombre: "Carro", descripcion: "Automóvil particular" },
         { id: 2, nombre: "Moto", descripcion: "Motocicleta" },
-        { id: 3, nombre: "Turismo", descripcion: "Vehículo de turismo" }
+        { id: 3, nombre: "Transporte Público", descripcion: "Vehículo de transporte público" }
     ],
+
+    cursoTransportePublico: {
+        titulo: "Curso C-2 / Transporte Público",
+        precio: 5000,
+        requisitos: [
+            "Haber aprobado el examen teórico básico para automóviles.",
+            "La licencia C-2 corresponde a autobuses, busetas y microbuses."
+        ],
+        pasos: [
+            "Pagá ₡5.000 en una entidad financiera autorizada. Indicá que el recibo corresponde a «Prueba Teórica para Vehículo».",
+            "Prepará el comprobante de pago y una fotografía de ambos lados de la cédula.",
+            "Enviá ambos documentos a cursotp@ctp.go.cr. Documentos incompletos pueden impedir el procesamiento.",
+            "Como alternativa, llevá el comprobante a cualquiera de las 10 sedes del CTP."
+        ],
+        formato: "Curso presencial de 4 días, con examen el quinto día. La asistencia es obligatoria.",
+        credenciales: "No necesitás usuario ni contraseña para esta inscripción. Las credenciales se generan durante el curso para la etapa práctica.",
+        nota: "Confirmá las fechas disponibles por los canales oficiales del CTP, porque la oferta puede variar según la demanda."
+    },
 
     sedesDictamen: [
         {

@@ -211,7 +211,7 @@ const App = {
     },
 
     /* ============================================
-       MODAL DE INFORMACIÓN (con botón solicitar)
+       MODAL DE INFORMACIÓN
        ============================================ */
     abrirModalInfo(tipoModal) {
         const overlay = document.getElementById("modal-seleccion");
@@ -221,6 +221,52 @@ const App = {
         const btnCancelar = document.getElementById("modal-seleccion-cancelar");
 
         if (!overlay) return;
+
+        if (tipoModal === "cursoTransporte") {
+            const curso = CONFIG.cursoTransportePublico;
+            titulo.textContent = curso.titulo;
+            lista.innerHTML = `
+                <div class="info-item">
+                    <div class="info-item-info">
+                        <strong>Requisitos previos</strong>
+                        ${curso.requisitos.map(requisito => `<p>${Utils.escaparHtml(requisito)}</p>`).join("")}
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-info">
+                        <strong>Pago</strong>
+                        <p>${Utils.formatearMoneda(curso.precio)} en entidad financiera autorizada.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-info">
+                        <strong>Inscripción</strong>
+                        ${curso.pasos.map((paso, indice) => `<p>${indice + 1}. ${Utils.escaparHtml(paso)}</p>`).join("")}
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-info">
+                        <strong>Formato y credenciales</strong>
+                        <p>${Utils.escaparHtml(curso.formato)}</p>
+                        <p>${Utils.escaparHtml(curso.credenciales)}</p>
+                        <p>${Utils.escaparHtml(curso.nota)}</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-info">
+                        <strong>Contactos oficiales</strong>
+                        <p><a href="mailto:cursotp@ctp.go.cr?subject=Inscripción%20Curso%20Transporte%20Público%20C-2">Enviar inscripción por correo</a></p>
+                        <p><a href="https://www.ctp.go.cr/contactenos/contacto" target="_blank" rel="noopener">Consultar las sedes del CTP</a></p>
+                        <p><a href="https://www.ctp.go.cr" target="_blank" rel="noopener">Ir al sitio oficial del CTP</a></p>
+                    </div>
+                </div>
+            `;
+            btnConfirmar.textContent = "Entendido";
+            btnConfirmar.onclick = () => overlay.classList.remove("activo");
+            btnCancelar.style.display = "none";
+            overlay.classList.add("activo");
+            return;
+        }
 
         const items = tipoModal === "licencias" ? CONFIG.tiposLicencia : CONFIG.tiposPlaca;
         titulo.textContent = tipoModal === "licencias" ? "Tipos de licencia" : "Tipos de placa";
@@ -234,25 +280,23 @@ const App = {
           <strong>${Utils.escaparHtml(item.nombre)}</strong>
           <p>${Utils.escaparHtml(item.descripcion)}</p>
         </div>
-        <button class="btn-solicitar-info" type="button">
-          <i class="fa-brands fa-whatsapp"></i> Solicitar
-        </button>
+        ${tipoModal === "licencias" ? `
+          <button class="btn-solicitar-info" type="button">
+            <i class="fa-brands fa-whatsapp"></i> Pagar entero
+          </button>
+        ` : ""}
       `;
 
             const btn = div.querySelector(".btn-solicitar-info");
-            btn.addEventListener("click", () => {
-                overlay.classList.remove("activo");
-                if (tipoModal === "licencias") {
+            if (btn) {
+                btn.addEventListener("click", () => {
+                    overlay.classList.remove("activo");
                     this.abrirProducto(1, {
                         1: [{ id: 3, nombre: "Práctica", esPractica: true }],
                         2: [item]
                     });
-                } else {
-                    this.abrirProducto(4, {
-                        1: [item]
-                    });
-                }
-            });
+                });
+            }
 
             lista.appendChild(div);
         });
@@ -476,8 +520,7 @@ const App = {
                 val === undefined ||
                 val === null ||
                 val === "" ||
-                (Array.isArray(val) && val.length === 0) ||
-                (campo.tipo === "checkbox-legal" && val !== true);
+                (Array.isArray(val) && val.length === 0);
 
             if (vacio) {
                 Utils.mostrarToast(`Completá: ${campo.label}`);
@@ -495,17 +538,15 @@ const App = {
         wrapper.className = "campo-wrapper";
         wrapper.dataset.campoId = campo.id;
 
-        if (campo.tipo !== "checkbox-legal") {
-            const label = document.createElement("label");
-            label.textContent = campo.label;
-            if (campo.requerido) {
-                const req = document.createElement("span");
-                req.className = "obligatorio";
-                req.textContent = " *";
-                label.appendChild(req);
-            }
-            wrapper.appendChild(label);
+        const label = document.createElement("label");
+        label.textContent = campo.label;
+        if (campo.requerido) {
+            const req = document.createElement("span");
+            req.className = "obligatorio";
+            req.textContent = " *";
+            label.appendChild(req);
         }
+        wrapper.appendChild(label);
 
         switch (campo.tipo) {
             case "text":
@@ -516,9 +557,6 @@ const App = {
                 break;
             case "checkbox-group":
                 wrapper.appendChild(this.crearCheckboxGroup(campo));
-                break;
-            case "checkbox-legal":
-                wrapper.appendChild(this.crearCheckboxLegal(campo));
                 break;
         }
 
@@ -598,20 +636,6 @@ const App = {
         return grupo;
     },
 
-    crearCheckboxLegal(campo) {
-        const lbl = document.createElement("label");
-        lbl.className = "checkbox-label checkbox-legal";
-        lbl.innerHTML = `
-      <input type="checkbox" id="campo-${campo.id}" ${this.estado.selecciones[campo.id] === true ? "checked" : ""}>
-      <span>${Utils.escaparHtml(campo.label)}</span>
-    `;
-        const chk = lbl.querySelector("input");
-        chk.addEventListener("change", () => {
-            this.estado.selecciones[campo.id] = chk.checked;
-        });
-        return lbl;
-    },
-
     obtenerOpciones(campo) {
         if (Array.isArray(campo.opciones)) return campo.opciones;
         if (typeof campo.opciones === "string") return CONFIG[campo.opciones] || [];
@@ -642,6 +666,11 @@ const App = {
             }
 
             wrapper.style.display = cumple ? "" : "none";
+            if (!cumple && this.estado.selecciones[campo.id]) {
+                this.estado.selecciones[campo.id] = [];
+                const valor = wrapper.querySelector(".select-valor");
+                if (valor) valor.textContent = "Seleccionar...";
+            }
         });
     },
 
@@ -793,8 +822,7 @@ const App = {
                 val === undefined ||
                 val === null ||
                 val === "" ||
-                (Array.isArray(val) && val.length === 0) ||
-                (campo.tipo === "checkbox-legal" && val !== true);
+                (Array.isArray(val) && val.length === 0);
 
             if (vacio) {
                 Utils.mostrarToast(`Completá: ${campo.label}`);
@@ -841,10 +869,6 @@ const App = {
                 }
             }
         });
-
-        const contPrecio = document.getElementById("form-precio-total");
-        const totalTexto = contPrecio ? contPrecio.querySelector("strong")?.textContent : "";
-        datos.total = totalTexto || "";
 
         const mensaje = Utils.interpolar(producto.mensajeWhatsApp, datos);
         const url = Utils.construirUrlWhatsApp(CONFIG.whatsapp.numero, mensaje);

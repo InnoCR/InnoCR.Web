@@ -697,15 +697,6 @@ textarea:focus {
     margin: 0;
 }
 
-.checkbox-label.checkbox-legal {
-    background: rgba(249, 115, 22, 0.06);
-    border-color: rgba(249, 115, 22, 0.3);
-}
-
-.checkbox-label.checkbox-legal:hover {
-    background: rgba(249, 115, 22, 0.1);
-}
-
 /* ============================================
    13. PRECIO TOTAL DEL FORMULARIO
    ============================================ */

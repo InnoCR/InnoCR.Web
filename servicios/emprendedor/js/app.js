@@ -207,7 +207,7 @@ const App = {
 
     /* ============================================
        MODO "SOLO INFO"
-       Muestra texto introductorio, checkbox legal
+       Muestra texto introductorio y los campos del servicio
        y botón directo a WhatsApp.
        ============================================ */
     renderizarSoloInfo(producto) {
@@ -224,7 +224,7 @@ const App = {
         intro.innerHTML = `<p>${Utils.escaparHtml(producto.descripcion)}</p>`;
         contenedor.appendChild(intro);
 
-        // Checkbox legal
+        // Campos del servicio
         producto.campos.forEach(campo => {
             contenedor.appendChild(this.crearCampoWrapper(campo));
         });
@@ -242,11 +242,11 @@ const App = {
         const producto = this.estado.productoActual;
         if (!producto) return;
 
-        // Validar checkbox legal
+        // Validar campos requeridos
         for (const campo of producto.campos) {
             if (!campo.requerido) continue;
             const val = this.estado.selecciones[campo.id];
-            if (Utils.estaVacio(val, campo.tipo)) {
+            if (Utils.estaVacio(val)) {
                 Utils.mostrarToast(`Completá: ${campo.label}`);
                 return;
             }
@@ -487,7 +487,7 @@ const App = {
         for (const campo of paso.campos) {
             if (!campo.requerido) continue;
             const val = this.estado.selecciones[campo.id];
-            if (Utils.estaVacio(val, campo.tipo)) {
+            if (Utils.estaVacio(val)) {
                 Utils.mostrarToast(`Completá: ${campo.label}`);
                 return;
             }
@@ -503,17 +503,15 @@ const App = {
         wrapper.className = "campo-wrapper";
         wrapper.dataset.campoId = campo.id;
 
-        if (campo.tipo !== "checkbox-legal") {
-            const label = document.createElement("label");
-            label.textContent = campo.label;
-            if (campo.requerido) {
-                const req = document.createElement("span");
-                req.className = "obligatorio";
-                req.textContent = " *";
-                label.appendChild(req);
-            }
-            wrapper.appendChild(label);
+        const label = document.createElement("label");
+        label.textContent = campo.label;
+        if (campo.requerido) {
+            const req = document.createElement("span");
+            req.className = "obligatorio";
+            req.textContent = " *";
+            label.appendChild(req);
         }
+        wrapper.appendChild(label);
 
         switch (campo.tipo) {
             case "text":
@@ -524,9 +522,6 @@ const App = {
                 break;
             case "checkbox-group":
                 wrapper.appendChild(this.crearCheckboxGroup(campo));
-                break;
-            case "checkbox-legal":
-                wrapper.appendChild(this.crearCheckboxLegal(campo));
                 break;
         }
 
@@ -598,20 +593,6 @@ const App = {
         });
 
         return grupo;
-    },
-
-    crearCheckboxLegal(campo) {
-        const lbl = document.createElement("label");
-        lbl.className = "checkbox-label checkbox-legal";
-        lbl.innerHTML = `
-      <input type="checkbox" id="campo-${campo.id}" ${this.estado.selecciones[campo.id] === true ? "checked" : ""}>
-      <span>${Utils.escaparHtml(campo.label)}</span>
-    `;
-        const chk = lbl.querySelector("input");
-        chk.addEventListener("change", () => {
-            this.estado.selecciones[campo.id] = chk.checked;
-        });
-        return lbl;
     },
 
     obtenerOpciones(campo) {
@@ -724,7 +705,7 @@ const App = {
         for (const campo of todosCampos) {
             if (!campo.requerido) continue;
             const val = this.estado.selecciones[campo.id];
-            if (Utils.estaVacio(val, campo.tipo)) {
+            if (Utils.estaVacio(val)) {
                 Utils.mostrarToast(`Completá: ${campo.label}`);
                 return;
             }

@@ -68,12 +68,7 @@ const CONFIG = {
                                 { id: 3, nombre: "Ordenamiento inicial", descripcion: "Puesta al día de facturas y documentos" }
                             ]
                         },
-                        { id: 3, clave: "nombre", tipo: "text", label: "Nombre completo", requerido: true, placeholder: "Tu nombre" },
-                        {
-                            id: 4, clave: "legal", tipo: "checkbox-legal",
-                            label: "Entiendo que el servicio contable se cotiza según las necesidades y operaciones de mi negocio y que los costos oficiales se pagan aparte.",
-                            requerido: true
-                        }
+                        { id: 3, clave: "nombre", tipo: "text", label: "Nombre completo", requerido: true, placeholder: "Tu nombre" }
                     ],
                     mensajeWhatsApp: "¡Hola! Me llamo {nombre} y quiero consultar por el servicio de Asesoría Contable.\n\nLa situación actual de mi negocio es: {situacionContable}\nServicio que me interesa: {tipoServicio}\n\n¿Me podrían indicar el costo mensual y cómo podríamos empezar?"
                 },
@@ -111,11 +106,6 @@ const CONFIG = {
                             label: "Detalles adicionales (opcional)",
                             requerido: false,
                             placeholder: "Ej: estilo moderno, colores preferidos, referencias..."
-                        },
-                        {
-                            id: 5, clave: "legal", tipo: "checkbox-legal",
-                            label: "Entiendo que InnoCR cotiza el diseño de marca según la complejidad de la marca y que el precio final se confirma por WhatsApp.",
-                            requerido: true
                         }
                     ],
                     mensajeWhatsApp: "¡Hola! Quiero solicitar una cotización para Diseño de Marca.\n\nNegocio o proyecto: {nombreNegocio}\nDescripción del negocio: {descripcionNegocio}\nLo que necesito: {necesidadMarca}\nDetalles adicionales: {detallesMarca}\n\n¿Me pueden ayudar a cotizar el paquete que mejor se adapte?"
@@ -131,7 +121,7 @@ const CONFIG = {
                     activo: true,
                     modo: "formulario",
                     multipaso: true,
-                    precio: { oficial: 9000, gestion: 0, feeUnico: true },
+                    precio: { oficial: 5000, gestion: 0, feeUnico: true },
                     notaPrecio: "El enlace se activa una vez confirmado el pago. Incluye URL en subdominio InnoCR y código QR.",
                     pasos: [
                         {
@@ -151,18 +141,8 @@ const CONFIG = {
                                 { id: 7, clave: "sitioWebExistente", tipo: "text", label: "Sitio web existente (opcional)", requerido: false, placeholder: "Ej: www.minegocio.com" }
                             ]
                         },
-                        {
-                            titulo: "Confirmación",
-                            campos: [
-                                {
-                                    id: 8, clave: "legal", tipo: "checkbox-legal",
-                                    label: "Autorizo a InnoCR a usar estos datos para crear mi tarjeta de presentación web y contactarme por WhatsApp.",
-                                    requerido: true
-                                }
-                            ]
-                        }
                     ],
-                    mensajeWhatsApp: "¡Hola! Quiero solicitar la Tarjeta de Presentación Web anual.\n\nDatos del negocio:\n• Nombre: {nombreNegocio}\n• Eslogan: {eslogan}\n• Ubicación: {ubicacion}\n• Descripción: {descripcionNegocio}\n\nContacto y redes:\n• Correo electrónico: {correoNegocio}\n• Redes sociales: {redesSociales}\n• Sitio web existente: {sitioWebExistente}\n\nMe gustaría confirmar estos datos y continuar con el pago de ₡9.000."
+                    mensajeWhatsApp: "¡Hola! Quiero solicitar la Tarjeta de Presentación Web anual.\n\nDatos del negocio:\n• Nombre: {nombreNegocio}\n• Eslogan: {eslogan}\n• Ubicación: {ubicacion}\n• Descripción: {descripcionNegocio}\n\nContacto y redes:\n• Correo electrónico: {correoNegocio}\n• Redes sociales: {redesSociales}\n• Sitio web existente: {sitioWebExistente}\n\nMe gustaría confirmar estos datos y continuar con el pago."
                 },
 
                 // ---------- SITIO WEB ----------
@@ -213,12 +193,7 @@ const CONFIG = {
                             titulo: "Tus datos",
                             campos: [
                                 { id: 6, clave: "nombre", tipo: "text", label: "Nombre completo", requerido: true, placeholder: "Tu nombre" },
-                                { id: 7, clave: "correo", tipo: "text", label: "Correo electrónico", requerido: true, placeholder: "Ej: tu@correo.com" },
-                                {
-                                    id: 8, clave: "legal", tipo: "checkbox-legal",
-                                    label: "Entiendo que InnoCR es un equipo de ingenieros en TI y que el precio final se cotiza según los detalles de mi proyecto.",
-                                    requerido: true
-                                }
+                                { id: 7, clave: "correo", tipo: "text", label: "Correo electrónico", requerido: true, placeholder: "Ej: tu@correo.com" }
                             ]
                         }
                     ],
@@ -263,11 +238,6 @@ const CONFIG = {
                                 { id: 2, nombre: "No tengo dominio", descripcion: "Necesito ayuda para registrarlo" },
                                 { id: 3, nombre: "Estoy indeciso", descripcion: "Quiero comparar las opciones disponibles" }
                             ]
-                        },
-                        {
-                            id: 4, clave: "legal", tipo: "checkbox-legal",
-                            label: "Entiendo que InnoCR configura el correo corporativo con el proveedor que yo elija y que el costo del proveedor se paga aparte.",
-                            requerido: true
                         }
                     ],
                     mensajeWhatsApp: "¡Hola! Quiero cotizar el servicio de Correo Corporativo.\n\nTamaño de la empresa: {tamanoEmpresa}\nCorreos corporativos mínimos: {cantidadCorreos}\nSituación del dominio: {dominioCorreo}\n\n¿Me pueden ayudar a elegir el proveedor y el paquete adecuado?"
@@ -303,11 +273,6 @@ const CONFIG = {
                         {
                             id: 3, clave: "nombre", tipo: "text",
                             label: "Nombre completo", requerido: true, placeholder: "Tu nombre"
-                        },
-                        {
-                            id: 4, clave: "legal", tipo: "checkbox-legal",
-                            label: "Entiendo que InnoCR brinda asesoría independiente y que los costos oficiales de Firma Digital se pagan aparte.",
-                            requerido: true
                         }
                     ],
                     mensajeWhatsApp: "¡Hola! Me llamo {nombre} y necesito asesoría en Firma Digital.\n\n¿Ya tengo firma digital?: {tieneFirma}\nTipo de firma de interés: {tipoFirma}\n\n¿Me pueden orientar con los requisitos y el proceso?"
@@ -358,11 +323,6 @@ const CONFIG = {
                                 { id: 2, nombre: "Ya tengo sistema", descripcion: "Necesito asesoría para configurar o migrar" },
                                 { id: 3, nombre: "Solo quiero cotizar el servicio", descripcion: "Busco conocer opciones y costos" }
                             ]
-                        },
-                        {
-                            id: 5, clave: "legal", tipo: "checkbox-legal",
-                            label: "Entiendo que InnoCR es un asesor independiente y que la facturación electrónica la provee un aliado comercial autorizado. No somos Hacienda ni una institución pública.",
-                            requerido: true
                         }
                     ],
                     mensajeWhatsApp: "¡Hola! Quiero recibir asesoría sobre Facturación Electrónica.\n\nTipo de operación: {tipoPersona}\nEstado en Hacienda: {registroHacienda}\nFirma digital: {firmaDigital}\nNecesidad principal: {tipoFacturacion}\n\n¿Me pueden indicar cómo empezar o qué debo completar antes?"
@@ -422,11 +382,6 @@ const CONFIG = {
                                 { id: 2, nombre: "Completar el registro", descripcion: "Necesito apoyo con requisitos y proveedores" },
                                 { id: 3, nombre: "Prepararme para licitar", descripcion: "Ya puedo participar y quiero asesoría práctica" }
                             ]
-                        },
-                        {
-                            id: 6, clave: "legal", tipo: "checkbox-legal",
-                            label: "Entiendo que InnoCR es un asesor independiente. No gestionamos el registro en SICOP por vos ni garantizamos adjudicaciones; te damos el conocimiento y la guía para que lo hagas con confianza.",
-                            requerido: true
                         }
                     ],
                     mensajeWhatsApp: "¡Hola! Quiero asesoría para participar en SICOP.\n\nTipo de persona: {tipoPersonaSicop}\nEstado del registro en SICOP: {registroSicop}\nFirma digital: {firmaSicop}\nEstado con Hacienda y CCSS: {estadoHaciendaCcss}\nObjetivo: {objetivoSicop}\n\n¿Me pueden orientar sobre los requisitos que me faltan?"
@@ -466,11 +421,6 @@ const CONFIG = {
                         {
                             id: 4, clave: "nombre", tipo: "text",
                             label: "Nombre completo", requerido: true, placeholder: "Tu nombre"
-                        },
-                        {
-                            id: 5, clave: "legal", tipo: "checkbox-legal",
-                            label: "Entiendo que el costo mensual base y los costos adicionales se confirman por WhatsApp según el alcance del servicio.",
-                            requerido: true
                         }
                     ],
                     mensajeWhatsApp: "¡Hola! Me llamo {nombre} y quiero cotizar Publicidad en Redes Sociales.\n\nServicios de interés: {tipoPublicidad}\nObjetivo: {objetivo}\nRedes: {redes}\n\n¿Podrían indicarme el costo mensual base y los costos adicionales correspondientes?"
@@ -530,11 +480,6 @@ const CONFIG = {
                             label: "Plazo deseado (opcional)",
                             requerido: false,
                             placeholder: "Ej: 1 mes, 3 meses..."
-                        },
-                        {
-                            id: 7, clave: "legal", tipo: "checkbox-legal",
-                            label: "Entiendo que InnoCR es un equipo de ingenieros en TI y que el software a medida se cotiza según los requerimientos de mi negocio.",
-                            requerido: true
                         }
                     ],
                     mensajeWhatsApp: "¡Hola! Tengo un proyecto de software a medida y quiero solicitar una cotización.\n\nTipo de solución: {tipoSoftware}\nPlataformas: {plataformasMoviles}\nUsuarios: {usuariosSoftware}\nFunciones que necesita: {funcionalidadesSoftware}\nIntegraciones: {integracionesSoftware}\nPlazo deseado: {plazoSoftware}\n\n¿Me pueden orientarme sobre el alcance y el costo del proyecto?"
