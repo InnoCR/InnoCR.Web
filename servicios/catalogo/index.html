@@ -48,7 +48,7 @@
             <section class="tarjeta" aria-labelledby="titulo-empresa">
                 <div class="encabezado-formulario">
                     <h2 id="titulo-empresa">1. Cuéntanos sobre tu empresa</h2>
-                    <p>Esta información aparecerá en la portada de tu catálogo.</p>
+                    <p>Esta información aparecerá en la portada y en la página final de tu catálogo.</p>
                 </div>
 
                 <div class="campos-empresa">
@@ -78,8 +78,8 @@
                                 autocomplete="tel-country-code" value="506" maxlength="3" required
                                 aria-describedby="ayuda-codigo">
                         </div>
-                        <p class="ayuda" id="ayuda-codigo">Costa Rica: 506. Se usa si algún producto ofrece contacto por
-                            WhatsApp.</p>
+                        <p class="ayuda" id="ayuda-codigo">Costa Rica: 506. También se usa para el contacto de la
+                            página final.</p>
                     </div>
                     <div class="campo">
                         <label for="numero-telefono">Número de WhatsApp</label>
@@ -89,7 +89,7 @@
                                 aria-describedby="ayuda-numero">
                         </div>
                         <p class="ayuda" id="ayuda-numero">Solo dígitos, sin espacios ni guiones; requerido si algún
-                            producto usa WhatsApp.</p>
+                            producto usa WhatsApp y opcional para mostrarlo en la página final.</p>
                     </div>
                     <div class="campo">
                         <label for="correo-empresa">Correo electrónico <span>(opcional)</span></label>
@@ -100,6 +100,24 @@
                         <label for="sitio-empresa">Sitio web o red social <span>(opcional)</span></label>
                         <input id="sitio-empresa" name="sitio-empresa" type="url" maxlength="150"
                             placeholder="https://tusitio.com" inputmode="url">
+                    </div>
+                </div>
+                <div class="personalizacion-catalogo">
+                    <h3>Personaliza el diseño</h3>
+                    <p>Elige los colores que se usarán en las portadas y encabezados de tu catálogo PDF.</p>
+                    <div class="campos-empresa">
+                        <div class="campo">
+                            <label for="color-principal">Color principal</label>
+                            <input id="color-principal" name="color-principal" type="color" value="#0F172A"
+                                aria-describedby="ayuda-color-principal">
+                            <p class="ayuda" id="ayuda-color-principal">Se usa en los fondos y títulos.</p>
+                        </div>
+                        <div class="campo">
+                            <label for="color-acento">Color de acento</label>
+                            <input id="color-acento" name="color-acento" type="color" value="#F97316"
+                                aria-describedby="ayuda-color-acento">
+                            <p class="ayuda" id="ayuda-color-acento">Se usa en detalles y elementos destacados.</p>
+                        </div>
                     </div>
                 </div>
             </section>

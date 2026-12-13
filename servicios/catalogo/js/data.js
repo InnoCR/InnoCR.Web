@@ -19,16 +19,6 @@
         }),
         pdf: Object.freeze({
             productsPerPage: 4
-        }),
-        promotion: Object.freeze({
-            createCatalogUrl: "https://innocr.com/servicios/catalogo",
-            logoPath: "../../principal/img/logo.png",
-            whatsappPhone: "50670373820",
-            socialLinks: Object.freeze([
-                Object.freeze({ name: "Facebook", url: "https://www.facebook.com/Innocr2018" }),
-                Object.freeze({ name: "Instagram", url: "https://www.instagram.com/innocostarica" }),
-                Object.freeze({ name: "YouTube", url: "https://www.youtube.com/@InnoCostaRica" })
-            ])
         })
     });
 }(window));

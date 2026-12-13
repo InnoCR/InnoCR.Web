@@ -170,15 +170,6 @@
         doc.addImage(imageData, "JPEG", x + (maxWidth - width) / 2, y + (maxHeight - height) / 2, width, height, undefined, "FAST");
     }
 
-    function readImageUrlAsJpeg(url) {
-        return global.fetch(url).then(function (response) {
-            if (!response.ok) {
-                throw new Error("No se pudo cargar el logo de InnoCR.");
-            }
-            return response.blob();
-        }).then(readImageAsJpeg);
-    }
-
     global.CatalogoUtils = Object.freeze({
         keepDigits: keepDigits,
         createStorageId: createStorageId,
@@ -192,7 +183,6 @@
         buildWhatsAppUrl: buildWhatsAppUrl,
         buildProductWhatsAppUrl: buildProductWhatsAppUrl,
         readImageAsJpeg: readImageAsJpeg,
-        readImageUrlAsJpeg: readImageUrlAsJpeg,
         fitImage: fitImage
     });
 }(window));

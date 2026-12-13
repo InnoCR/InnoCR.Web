@@ -12,6 +12,8 @@
             const draftStatus = document.getElementById("estado-guardado");
             const logoInput = document.getElementById("logo-empresa");
             const logoPreview = document.getElementById("vista-previa-logo");
+            const primaryColorInput = document.getElementById("color-principal");
+            const accentColorInput = document.getElementById("color-acento");
             const countryCodeInput = document.getElementById("codigo-pais");
             const phoneInput = document.getElementById("numero-telefono");
             const cookieBanner = document.getElementById("cookie-banner");
@@ -70,8 +72,6 @@
                     });
                 countryCodeInput.required = needsWhatsApp;
                 phoneInput.required = needsWhatsApp;
-                countryCodeInput.disabled = !needsWhatsApp;
-                phoneInput.disabled = !needsWhatsApp;
             }
 
             function getProductCode(productData) {
@@ -183,6 +183,10 @@
                         website: document.getElementById("sitio-empresa").value,
                         hasLogo: Boolean(logoInput.files && logoInput.files[0])
                     },
+                    customization: {
+                        primaryColor: primaryColorInput.value,
+                        accentColor: accentColorInput.value
+                    },
                     products: Array.from(productList.querySelectorAll(".producto")).map(function (card) {
                         const price = card.querySelector(".producto-precio").value;
                         const imageInput = card.querySelector(".producto-foto");
@@ -281,6 +285,14 @@
                 phoneInput.value = typeof company.phone === "string" ? company.phone : "";
                 document.getElementById("correo-empresa").value = typeof company.email === "string" ? company.email : "";
                 document.getElementById("sitio-empresa").value = typeof company.website === "string" ? company.website : "";
+                if (draft.customization && typeof draft.customization === "object") {
+                    if (/^#[0-9a-f]{6}$/i.test(draft.customization.primaryColor)) {
+                        primaryColorInput.value = draft.customization.primaryColor;
+                    }
+                    if (/^#[0-9a-f]{6}$/i.test(draft.customization.accentColor)) {
+                        accentColorInput.value = draft.customization.accentColor;
+                    }
+                }
 
                 const restoredProducts = draft.products.map(function (product) {
                     if (!product || typeof product !== "object") {
@@ -523,16 +535,61 @@
                 scheduleDraftSave();
             });
 
-            function drawCover(doc, business, logoData, phone) {
+            function colorToRgb(color) {
+                const match = /^#([0-9a-f]{6})$/i.exec(color);
+                if (!match) throw new Error("Selecciona colores válidos para personalizar el catálogo.");
+                return [
+                    parseInt(match[1].slice(0, 2), 16),
+                    parseInt(match[1].slice(2, 4), 16),
+                    parseInt(match[1].slice(4, 6), 16)
+                ];
+            }
+
+            function mixColor(color, mixWith, ratio) {
+                return color.map(function (channel, index) {
+                    return Math.round(channel + (mixWith[index] - channel) * ratio);
+                });
+            }
+
+            function getRelativeLuminance(color) {
+                const channels = color.map(function (channel) {
+                    const normalized = channel / 255;
+                    return normalized <= 0.04045
+                        ? normalized / 12.92
+                        : Math.pow((normalized + 0.055) / 1.055, 2.4);
+                });
+                return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+            }
+
+            function getContrastColor(color) {
+                return getRelativeLuminance(color) > 0.179 ? [15, 23, 42] : [255, 255, 255];
+            }
+
+            function getCatalogTheme() {
+                const primary = colorToRgb(primaryColorInput.value);
+                const accent = colorToRgb(accentColorInput.value);
+                const secondary = mixColor(primary, [255, 255, 255], 0.18);
+                const primaryLuminance = getRelativeLuminance(primary);
+                return {
+                    primary: primary,
+                    secondary: secondary,
+                    accent: accent,
+                    textOnPrimary: getContrastColor(primary),
+                    textOnSecondary: getContrastColor(secondary),
+                    textOnLight: primaryLuminance > 0.179 ? [15, 23, 42] : primary
+                };
+            }
+
+            function drawCover(doc, business, logoData, phone, theme) {
                 const pageWidth = doc.internal.pageSize.getWidth();
                 const pageHeight = doc.internal.pageSize.getHeight();
-                doc.setFillColor(15, 23, 42);
+                doc.setFillColor(theme.primary[0], theme.primary[1], theme.primary[2]);
                 doc.rect(0, 0, pageWidth, pageHeight, "F");
-                doc.setFillColor(30, 58, 138);
+                doc.setFillColor(theme.secondary[0], theme.secondary[1], theme.secondary[2]);
                 doc.circle(pageWidth + 4, 33, 72, "F");
-                doc.setFillColor(249, 115, 22);
+                doc.setFillColor(theme.accent[0], theme.accent[1], theme.accent[2]);
                 doc.circle(pageWidth - 14, 33, 7, "F");
-                doc.setDrawColor(249, 115, 22);
+                doc.setDrawColor(theme.accent[0], theme.accent[1], theme.accent[2]);
                 doc.setLineWidth(1.2);
                 doc.line(18, 30, 42, 30);
 
@@ -544,13 +601,13 @@
 
                 doc.setFont("helvetica", "bold");
                 doc.setFontSize(13);
-                doc.setTextColor(249, 115, 22);
+                doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
                 doc.text("CATÁLOGO DIGITAL", 18, 27);
 
                 const nameY = logoData ? 110 : 96;
                 doc.setFont("helvetica", "bold");
                 doc.setFontSize(32);
-                doc.setTextColor(255, 255, 255);
+                doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
                 const companyLines = doc.splitTextToSize(business.name, 174).slice(0, 3);
                 doc.text(companyLines, 18, nameY);
 
@@ -559,7 +616,7 @@
                 const maxIntroLines = Math.max(1, Math.floor((maxContactY - descriptionY - 18) / 8));
                 doc.setFont("helvetica", "normal");
                 doc.setFontSize(16);
-                doc.setTextColor(226, 232, 240);
+                doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
                 const allIntroLines = doc.splitTextToSize(business.description, 170);
                 const introLines = allIntroLines.slice(0, Math.min(7, maxIntroLines));
                 if (allIntroLines.length > introLines.length) {
@@ -573,13 +630,13 @@
                 doc.line(18, contactY, pageWidth - 18, contactY);
                 doc.setFont("helvetica", "bold");
                 doc.setFontSize(14);
-                doc.setTextColor(203, 213, 225);
+                doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
                 doc.text("CONTÁCTANOS", 18, contactY + 12);
                 let contactDetailY = contactY + 22;
                 if (phone) {
                     doc.setFont("helvetica", "bold");
                     doc.setFontSize(14);
-                    doc.setTextColor(255, 255, 255);
+                    doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
                     doc.text("WhatsApp: +" + phone, 18, contactDetailY);
                     doc.link(18, contactDetailY - 6, 170, 8, {
                         url: Utils.buildWhatsAppUrl(phone, "Hola, quisiera conocer más sobre sus productos y servicios.")
@@ -588,14 +645,14 @@
                 } else {
                     doc.setFont("helvetica", "normal");
                     doc.setFontSize(12);
-                    doc.setTextColor(203, 213, 225);
+                    doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
                     doc.text("Abre el enlace de cada producto para hacer una consulta.", 18, contactDetailY);
                     contactDetailY += 8;
                 }
                 if (business.email) {
                     doc.setFont("helvetica", "normal");
                     doc.setFontSize(12);
-                    doc.setTextColor(203, 213, 225);
+                    doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
                     const emailLines = doc.splitTextToSize("Correo: " + business.email, 170).slice(0, 2);
                     doc.text(emailLines, 18, contactDetailY);
                     doc.link(18, contactDetailY - 6, 170, emailLines.length * 7, {
@@ -606,7 +663,7 @@
                 if (business.website) {
                     doc.setFont("helvetica", "normal");
                     doc.setFontSize(12);
-                    doc.setTextColor(203, 213, 225);
+                    doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
                     const websiteLines = doc.splitTextToSize("Web: " + business.website, 170).slice(0, 2);
                     doc.text(websiteLines, 18, contactDetailY);
                     if (Utils.isHttpUrl(business.website)) {
@@ -618,15 +675,15 @@
 
                 doc.setFont("helvetica", "bold");
                 doc.setFontSize(11);
-                doc.setTextColor(249, 115, 22);
+                doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
                 doc.text("PRODUCTOS Y SERVICIOS", 18, pageHeight - 18);
                 doc.setFont("helvetica", "normal");
                 doc.setFontSize(11);
-                doc.setTextColor(148, 163, 184);
+                doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
                 doc.text(new Date().toLocaleDateString("es-CR"), pageWidth - 18, pageHeight - 18, { align: "right" });
             }
 
-            function drawProductPage(doc, products, business, firstIndex, total, phone) {
+            function drawProductPage(doc, products, business, firstIndex, total, phone, theme) {
                 const pageWidth = doc.internal.pageSize.getWidth();
                 const pageHeight = doc.internal.pageSize.getHeight();
                 const margin = 12;
@@ -640,16 +697,18 @@
 
                 doc.setFillColor(248, 250, 252);
                 doc.rect(0, 0, pageWidth, pageHeight, "F");
-                doc.setFillColor(15, 23, 42);
+                doc.setFillColor(theme.primary[0], theme.primary[1], theme.primary[2]);
                 doc.rect(0, 0, pageWidth, 36, "F");
+                doc.setFillColor(theme.accent[0], theme.accent[1], theme.accent[2]);
+                doc.rect(0, 36, pageWidth, 2, "F");
                 doc.setFont("helvetica", "bold");
                 doc.setFontSize(16);
-                doc.setTextColor(255, 255, 255);
+                doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
                 const businessLines = doc.splitTextToSize(business.name, pageWidth - margin * 2).slice(0, 2);
                 doc.text(businessLines, margin, 13);
                 doc.setFont("helvetica", "normal");
                 doc.setFontSize(11);
-                doc.setTextColor(203, 213, 225);
+                doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
                 const lastIndex = firstIndex + products.length;
                 const productRange = products.length > 1
                     ? (firstIndex + 1) + "-" + lastIndex
@@ -727,7 +786,7 @@
                         });
                     doc.setFont("helvetica", "bold");
                     doc.setFontSize(14);
-                    doc.setTextColor(30, 58, 138);
+                    doc.setTextColor(theme.textOnLight[0], theme.textOnLight[1], theme.textOnLight[2]);
                     while (doc.getTextWidth(priceLabel) > textWidth && doc.getFontSize() > 10) {
                         doc.setFontSize(doc.getFontSize() - 1);
                     }
@@ -758,90 +817,92 @@
                 doc.text((firstIndex + 1) + " / " + total, pageWidth - margin, pageHeight - 4, { align: "right" });
             }
 
-            function drawPromotionPage(doc, logoData) {
+            function drawClosingPage(doc, business, logoData, products, theme) {
                 const pageWidth = doc.internal.pageSize.getWidth();
                 const pageHeight = doc.internal.pageSize.getHeight();
-                doc.setFillColor(15, 23, 42);
+                doc.setFillColor(theme.primary[0], theme.primary[1], theme.primary[2]);
                 doc.rect(0, 0, pageWidth, pageHeight, "F");
-                doc.setFillColor(30, 58, 138);
+                doc.setFillColor(theme.secondary[0], theme.secondary[1], theme.secondary[2]);
                 doc.circle(pageWidth + 4, 28, 62, "F");
-                doc.setFillColor(249, 115, 22);
+                doc.setFillColor(theme.accent[0], theme.accent[1], theme.accent[2]);
                 doc.rect(0, 0, 6, pageHeight, "F");
 
-                doc.setFillColor(255, 255, 255);
-                doc.roundedRect(20, 12, 50, 50, 5, 5, "F");
-                Utils.fitImage(doc, logoData, 23, 15, 44, 44);
+                if (logoData) {
+                    doc.setFillColor(255, 255, 255);
+                    doc.roundedRect(20, 15, 40, 40, 5, 5, "F");
+                    Utils.fitImage(doc, logoData, 23, 18, 34, 34);
+                }
+
                 doc.setFont("helvetica", "bold");
-                doc.setFontSize(25);
-                doc.setTextColor(255, 255, 255);
-                doc.text("InnoCR", 78, 31);
-                doc.setFont("helvetica", "normal");
                 doc.setFontSize(13);
-                doc.setTextColor(203, 213, 225);
-                doc.text("Herramientas digitales para hacer crecer tu negocio", 78, 43);
-
-                doc.setFont("helvetica", "bold");
+                doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
+                doc.text("GRACIAS POR CONOCERNOS", 20, 76);
                 doc.setFontSize(30);
-                doc.setTextColor(255, 255, 255);
-                doc.text("Haz crecer tu negocio", 20, 83);
+                doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
+                const nameLines = doc.splitTextToSize(business.name, 170).slice(0, 2);
+                doc.text(nameLines, 20, 91);
 
                 doc.setFont("helvetica", "normal");
-                doc.setFontSize(16);
-                doc.setTextColor(203, 213, 225);
-                const introLines = doc.splitTextToSize(
-                    "Presenta tu empresa y tus productos en un catálogo digital claro, fácil de compartir y listo para recibir consultas.",
-                    170
-                ).slice(0, 4);
-                doc.text(introLines, 20, 96);
-
-                doc.setFillColor(249, 115, 22);
-                doc.roundedRect(20, 142, 170, 28, 4, 4, "F");
-                doc.setFont("helvetica", "bold");
-                doc.setFontSize(16);
-                doc.setTextColor(255, 255, 255);
-                doc.text("Crea tu catálogo digital", pageWidth / 2, 160, { align: "center" });
-                doc.link(20, 142, 170, 28, { url: CONFIG.promotion.createCatalogUrl });
-
-                doc.setFont("helvetica", "bold");
                 doc.setFontSize(14);
-                doc.setTextColor(255, 255, 255);
-                doc.text("Conoce más de InnoCR", 20, 192);
+                doc.setTextColor(203, 213, 225);
+                const descriptionY = 97 + nameLines.length * 12;
+                const descriptionLines = doc.splitTextToSize(business.description, 170).slice(0, 4);
+                doc.text(descriptionLines, 20, descriptionY, { lineHeightFactor: 1.25 });
 
-                const socialButtonY = 201;
-                const socialButtonWidth = 53;
-                const socialGap = 5;
-                CONFIG.promotion.socialLinks.forEach(function (social, index) {
-                    const x = 20 + index * (socialButtonWidth + socialGap);
-                    doc.setFillColor(30, 41, 59);
-                    doc.roundedRect(x, socialButtonY, socialButtonWidth, 24, 3, 3, "F");
-                    doc.setFont("helvetica", "bold");
-                    doc.setFontSize(12);
-                    doc.setTextColor(226, 232, 240);
-                    doc.text(social.name, x + socialButtonWidth / 2, socialButtonY + 16, { align: "center" });
-                    doc.link(x, socialButtonY, socialButtonWidth, 24, { url: social.url });
-                });
-
-                const whatsappY = 240;
-                doc.setFillColor(21, 128, 61);
-                doc.roundedRect(20, whatsappY, 170, 28, 4, 4, "F");
+                const countY = descriptionY + descriptionLines.length * 6 + 14;
                 doc.setFont("helvetica", "bold");
-                doc.setFontSize(16);
-                doc.setTextColor(255, 255, 255);
-                doc.text("¿Necesitas ayuda? Escríbenos", pageWidth / 2, whatsappY + 18, { align: "center" });
-                doc.link(20, whatsappY, 170, 28, {
-                    url: Utils.buildWhatsAppUrl(
-                        CONFIG.promotion.whatsappPhone,
-                        "Hola, quiero crear un catálogo digital para mi negocio. ¿Me pueden orientar?"
-                    )
-                });
+                doc.setFontSize(12);
+                doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
+                doc.text("CATÁLOGO DE " + products.length + (products.length === 1
+                    ? " PRODUCTO O SERVICIO"
+                    : " PRODUCTOS Y SERVICIOS"), 20, countY);
 
-                doc.setDrawColor(71, 85, 105);
-                doc.line(20, 279, pageWidth - 20, 279);
+                const contactY = countY + 13;
+                doc.setFillColor(theme.secondary[0], theme.secondary[1], theme.secondary[2]);
+                doc.roundedRect(20, contactY, 170, 83, 4, 4, "F");
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(15);
+                doc.setTextColor(theme.textOnSecondary[0], theme.textOnSecondary[1], theme.textOnSecondary[2]);
+                doc.text("CONTACTO", 28, contactY + 13);
+
+                let detailY = contactY + 27;
+                const contactRows = [];
+                if (business.phone) {
+                    contactRows.push({
+                        label: "WhatsApp: +" + business.phone,
+                        url: Utils.buildWhatsAppUrl(
+                            business.phone,
+                            "Hola, me interesa conocer más sobre " + business.name + "."
+                        )
+                    });
+                }
+                if (business.email) {
+                    contactRows.push({ label: "Correo: " + business.email, url: "mailto:" + business.email });
+                }
+                if (business.website) {
+                    contactRows.push({ label: "Sitio web: " + business.website, url: business.website });
+                }
+
                 doc.setFont("helvetica", "normal");
                 doc.setFontSize(12);
-                doc.setTextColor(203, 213, 225);
-                doc.text("Catálogo digital creado con InnoCR", 20, 290);
-                doc.text("innocr.com", pageWidth - 20, 290, { align: "right" });
+                doc.setTextColor(theme.textOnSecondary[0], theme.textOnSecondary[1], theme.textOnSecondary[2]);
+                contactRows.forEach(function (contact) {
+                    const lines = doc.splitTextToSize(contact.label, 150).slice(0, 2);
+                    doc.text(lines, 28, detailY);
+                    doc.link(28, detailY - 5, 150, lines.length * 6, { url: contact.url });
+                    detailY += lines.length * 6 + 4;
+                });
+                if (!contactRows.length) {
+                    doc.text("Abre el enlace de cada producto para más información.", 28, detailY);
+                }
+
+                doc.setDrawColor(theme.accent[0], theme.accent[1], theme.accent[2]);
+                doc.line(20, pageHeight - 18, pageWidth - 20, pageHeight - 18);
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(10);
+                doc.setTextColor(theme.textOnPrimary[0], theme.textOnPrimary[1], theme.textOnPrimary[2]);
+                doc.text("Gracias por elegir " + business.name, 20, pageHeight - 10);
+                doc.text(new Date().toLocaleDateString("es-CR"), pageWidth - 20, pageHeight - 10, { align: "right" });
             }
 
             async function buildCatalog() {
@@ -862,10 +923,12 @@
                 websiteInput.setCustomValidity(!websiteInput.value.trim() || Utils.isHttpUrl(websiteInput.value.trim())
                     ? ""
                     : "El sitio web debe comenzar con http:// o https://.");
-                countryCodeInput.setCustomValidity(!needsWhatsApp || /^\d{1,3}$/.test(countryCode)
+                countryCodeInput.setCustomValidity((!needsWhatsApp && !phoneNumber) || /^\d{1,3}$/.test(countryCode)
                     ? ""
                     : "Ingresa un código de país de 1 a 3 dígitos.");
-                phoneInput.setCustomValidity(!needsWhatsApp || (/^\d{1,14}$/.test(phoneNumber) && phone.length <= 15)
+                phoneInput.setCustomValidity((!needsWhatsApp && !phoneNumber)
+                    || (/^\d{1,14}$/.test(phoneNumber) && /^\d{1,3}$/.test(countryCode)
+                        && (countryCode + phoneNumber).length <= 15)
                     ? ""
                     : "Ingresa el número sin símbolos; el total no debe superar 15 dígitos.");
 
@@ -877,7 +940,10 @@
                     name: document.getElementById("nombre-empresa").value.trim(),
                     description: document.getElementById("descripcion-empresa").value.trim(),
                     email: document.getElementById("correo-empresa").value.trim(),
-                    website: websiteInput.value.trim()
+                    website: websiteInput.value.trim(),
+                    phone: phoneNumber && /^\d{1,15}$/.test(countryCode + phoneNumber)
+                        ? countryCode + phoneNumber
+                        : phone
                 };
                 const products = cards.map(function (card) {
                     const priceInput = card.querySelector(".producto-precio");
@@ -905,7 +971,7 @@
                 const logoFile = logoInput.files && logoInput.files[0];
                 statusMessage.textContent = "Preparando el logotipo...";
                 const logoData = logoFile ? await Utils.readImageAsJpeg(logoFile) : null;
-                const innocrLogoData = await Utils.readImageUrlAsJpeg(CONFIG.promotion.logoPath);
+                const theme = getCatalogTheme();
                 const jsPDF = window.jspdf.jsPDF;
                 const doc = new jsPDF({
                     orientation: "portrait",
@@ -918,9 +984,9 @@
                     title: "Catálogo - " + business.name,
                     subject: "Catálogo de productos y servicios",
                     author: business.name,
-                    creator: "InnoCR"
+                    creator: "Generador de catálogos"
                 });
-                drawCover(doc, business, logoData, phone);
+                drawCover(doc, business, logoData, phone, theme);
                 const productPageCount = Math.ceil(products.length / CONFIG.pdf.productsPerPage);
                 for (let pageIndex = 0; pageIndex < productPageCount; pageIndex += 1) {
                     const firstIndex = pageIndex * CONFIG.pdf.productsPerPage;
@@ -932,14 +998,14 @@
                         if (product.imageFile) product.image = await Utils.readImageAsJpeg(product.imageFile);
                     }
                     doc.addPage();
-                    drawProductPage(doc, pageProducts, business, firstIndex, products.length, phone);
+                    drawProductPage(doc, pageProducts, business, firstIndex, products.length, phone, theme);
                     pageProducts.forEach(function (product) {
                         product.image = null;
                         product.imageFile = null;
                     });
                 }
                 doc.addPage();
-                drawPromotionPage(doc, innocrLogoData);
+                drawClosingPage(doc, business, logoData, products, theme);
 
                 const filename = business.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
                     .replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase() || "catalogo";

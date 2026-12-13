@@ -194,6 +194,32 @@
             gap: 0 16px;
         }
 
+        .personalizacion-catalogo {
+            margin-top: 8px;
+            padding-top: 20px;
+            border-top: 1px solid var(--borde);
+        }
+
+        .personalizacion-catalogo h3 {
+            margin: 0;
+            color: var(--primario);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .personalizacion-catalogo > p {
+            margin: 4px 0 14px;
+            color: var(--texto-suave);
+            font-size: 13px;
+        }
+
+        .campo input[type="color"] {
+            width: 100%;
+            min-height: 48px;
+            padding: 5px;
+            cursor: pointer;
+        }
+
         .campo {
             display: flex;
             min-width: 0;
