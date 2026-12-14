@@ -24,7 +24,8 @@
     <header class="pagina barra-navegacion">
         <a class="marca" href="/servicios/index.html" aria-label="InnoCR, servicios"><span>Catálogo</span>
             Inno<span>CR</span></a>
-        <a class="volver" href="/servicios/index.html">← Servicios</a>
+        <a class="volver" href="/servicios/index.html"
+            onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = '/servicios/index.html'; } return false;">← Atrás</a>
     </header>
 
     <section class="pagina hero" aria-labelledby="titulo-principal">
@@ -219,6 +220,49 @@
     <script src="js/utils.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" referrerpolicy="no-referrer"></script>
     <script src="js/app.js"></script>
+    <script>
+        (function () {
+            if (document.querySelector(".tarjeta-buzon-innocr")) return;
+            const style = document.createElement("style");
+            style.textContent = `
+                .tarjeta-buzon-innocr {
+                    width: min(calc(100% - 40px), 920px); margin: 24px auto; display: grid;
+                    grid-template-columns: 1fr auto; align-items: center; gap: 20px;
+                    padding: 22px 24px; border: 1px solid #FED7AA; border-radius: 18px;
+                    background: linear-gradient(135deg, #FFF7ED, #FFFFFF);
+                    box-shadow: 0 12px 32px rgba(15, 23, 42, .08);
+                }
+                .tarjeta-buzon-innocr h2 { margin: 0; color: #0F172A; font-size: 18px; }
+                .tarjeta-buzon-innocr p { margin: 4px 0 0; color: #64748B; font-size: 14px; }
+                .tarjeta-buzon-innocr a {
+                    display: inline-flex; min-height: 46px; align-items: center; justify-content: center;
+                    padding: 0 18px; border: 1.5px solid #1E3A8A; border-radius: 10px;
+                    color: #1E3A8A; background: #FFFFFF; font-size: 14px; font-weight: 750; text-decoration: none;
+                }
+                @media (max-width: 620px) {
+                    .tarjeta-buzon-innocr { width: calc(100% - 28px); grid-template-columns: 1fr; }
+                    .tarjeta-buzon-innocr a { width: 100%; }
+                }
+            `;
+            document.head.appendChild(style);
+            const card = document.createElement("section");
+            card.className = "tarjeta-buzon-innocr";
+            card.setAttribute("aria-labelledby", "titulo-buzon-sugerencias");
+            card.innerHTML = `
+                <div>
+                    <h2 id="titulo-buzon-sugerencias">Tu opinión es importante para nosotros</h2>
+                    <p>Cuéntanos qué podemos mejorar o qué servicio te gustaría ver.</p>
+                </div>
+                <a href="../buzon/index.html">Abrir buzón de sugerencias</a>
+            `;
+            const footer = document.querySelector("footer.pagina");
+            if (footer) {
+                footer.before(card);
+            } else {
+                document.body.appendChild(card);
+            }
+        })();
+    </script>
 </body>
 
 </html>

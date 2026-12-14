@@ -33,7 +33,8 @@
                 <a class="marca" href="/servicios/index.html" aria-label="InnoCR, servicios">
                     <span>Currículum</span> Inno<span>CR</span>
                 </a>
-                <a class="volver" href="/servicios/index.html">← Servicios</a>
+                <a class="volver" href="/servicios/index.html"
+                    onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = '/servicios/index.html'; } return false;">← Atrás</a>
             </header>
 
             <div class="contenido">
@@ -63,15 +64,6 @@
                         <button class="btn-primario">Crear Carta</button>
                     </a>
 
-                </div>
-
-                <!-- Botón genérico de WhatsApp (pill) -->
-                <div class="btn-dudas-wrapper">
-                    <button class="btn-dudas-whatsapp"
-                        onclick="abrirWhatsApp(CONFIG.whatsapp.mensajes_generales.consulta)">
-                        <i class="fa-brands fa-whatsapp"></i>
-                        ¿Tienes dudas? Escríbenos
-                    </button>
                 </div>
 
             </div>
@@ -192,6 +184,9 @@
     <!-- Scripts -->
     <script src="data.js"></script>
     <script src="app.js"></script>
+    <script src="../contacto-flotante.js"
+        data-whatsapp-message="Hola, tengo una consulta sobre los servicios de Currículum InnoCR."
+        data-feedback-url="../buzon/index.html"></script>
 
 </body>
 

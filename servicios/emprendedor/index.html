@@ -30,7 +30,8 @@
                 <a class="marca" href="/servicios/index.html" aria-label="InnoCR, servicios">
                     <span>Emprendedor</span> Inno<span>CR</span>
                 </a>
-                <a class="volver" href="/servicios/index.html">← Servicios</a>
+                <a class="volver" href="/servicios/index.html"
+                    onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = '/servicios/index.html'; } return false;">← Atrás</a>
             </header>
 
             <div class="contenido">
@@ -38,13 +39,6 @@
 
                 <div id="hub-categorias"></div>
 
-                <div class="btn-dudas-wrapper">
-                    <button class="btn-dudas-whatsapp"
-                        onclick="window.open(Utils.construirUrlWhatsApp(CONFIG.whatsapp.numero, 'Hola, tengo una consulta sobre los servicios de Emprendedor InnoCR.'), '_blank')">
-                        <i class="fa-brands fa-whatsapp"></i>
-                        ¿Tienes dudas? Escríbenos
-                    </button>
-                </div>
             </div>
 
             <footer class="footer-innocr">
@@ -174,6 +168,9 @@
     <script src="js/data.js"></script>
     <script src="js/utils.js"></script>
     <script src="js/app.js"></script>
+    <script src="../contacto-flotante.js"
+        data-whatsapp-message="Hola, tengo una consulta sobre los servicios de Emprendedor InnoCR."
+        data-feedback-url="../buzon/index.html"></script>
 
 </body>
 
