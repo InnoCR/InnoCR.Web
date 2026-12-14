@@ -7,300 +7,47 @@
     <meta name="google-adsense-account" content="ca-pub-9706372539729811">
     <meta name="theme-color" content="#0F172A">
     <meta name="description" content="Comparte sugerencias y comentarios con InnoCR.">
-    <title>Buzón de sugerencias | InnoCR</title>
-    <style>
-        :root {
-            color-scheme: light;
-            --primario: #0F172A;
-            --secundario: #1E3A8A;
-            --acento: #F97316;
-            --fondo: #FFFFFF;
-            --fondo-suave: #F8FAFC;
-            --texto: #334155;
-            --texto-suave: #64748B;
-            --borde: #E2E8F0;
-            --radio: 18px;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            min-width: 320px;
-            min-height: 100vh;
-            margin: 0;
-            color: var(--texto);
-            background: var(--fondo-suave);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.55;
-        }
-
-        .pagina {
-            width: min(100% - 40px, 920px);
-            margin: 0 auto;
-        }
-
-        .barra-navegacion {
-            position: relative;
-            display: flex;
-            min-height: 76px;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .marca,
-        .volver {
-            color: var(--primario);
-            text-decoration: none;
-        }
-
-        .marca {
-            position: absolute;
-            left: 50%;
-            font-size: 24px;
-            font-weight: 850;
-            letter-spacing: -.8px;
-            transform: translateX(-50%);
-            white-space: nowrap;
-        }
-
-        .marca span {
-            color: var(--acento);
-        }
-
-        .volver {
-            display: inline-flex;
-            position: absolute;
-            left: 0;
-            min-height: 38px;
-            align-items: center;
-            padding: 7px 12px;
-            border: 1px solid var(--borde);
-            border-radius: 999px;
-            color: var(--secundario);
-            background: var(--fondo);
-            font-size: 14px;
-            font-weight: 750;
-            transition: all .2s ease;
-        }
-
-        .volver:hover {
-            color: #fff;
-            border-color: var(--secundario);
-            background: var(--secundario);
-        }
-
-        .volver:focus-visible,
-        input:focus-visible,
-        select:focus-visible,
-        textarea:focus-visible,
-        button:focus-visible {
-            outline: 3px solid var(--acento);
-            outline-offset: 3px;
-        }
-
-        .encabezado {
-            margin-bottom: 22px;
-            padding: clamp(30px, 7vw, 52px) 28px;
-            border-radius: 24px;
-            color: #fff;
-            background: linear-gradient(125deg, #0F172A, #1E3A8A);
-            text-align: center;
-        }
-
-        .encabezado h1 {
-            margin: 0;
-            font-size: clamp(30px, 6vw, 46px);
-            letter-spacing: -1.2px;
-            line-height: 1.1;
-        }
-
-        .encabezado p {
-            max-width: 590px;
-            margin: 14px auto 0;
-            color: #E2E8F0;
-        }
-
-        main {
-            padding-bottom: 48px;
-        }
-
-        .formulario {
-            display: grid;
-            gap: 18px;
-            padding: 28px;
-            border: 1px solid var(--borde);
-            border-radius: var(--radio);
-            background: var(--fondo);
-            box-shadow: 0 12px 32px rgba(15, 23, 42, .08);
-        }
-
-        .fila {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-        }
-
-        .campo {
-            display: grid;
-            gap: 7px;
-        }
-
-        label {
-            color: var(--primario);
-            font-size: 14px;
-            font-weight: 750;
-        }
-
-        .opcional {
-            color: var(--texto-suave);
-            font-weight: 500;
-        }
-
-        input,
-        select,
-        textarea {
-            width: 100%;
-            border: 1px solid var(--borde);
-            border-radius: 10px;
-            color: var(--texto);
-            background: var(--fondo);
-            font: inherit;
-        }
-
-        input,
-        select {
-            min-height: 46px;
-            padding: 0 12px;
-        }
-
-        textarea {
-            min-height: 150px;
-            resize: vertical;
-            padding: 12px;
-        }
-
-        .ayuda {
-            margin: -2px 0 0;
-            color: var(--texto-suave);
-            font-size: 12px;
-        }
-
-        .acciones {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .privacidad {
-            max-width: 520px;
-            margin: 0;
-            color: var(--texto-suave);
-            font-size: 12px;
-        }
-
-        .boton {
-            min-height: 46px;
-            border: 0;
-            border-radius: 10px;
-            padding: 0 18px;
-            color: #fff;
-            background: var(--secundario);
-            font: inherit;
-            font-size: 14px;
-            font-weight: 750;
-            cursor: pointer;
-            transition: background .2s ease, transform .2s ease;
-        }
-
-        .boton:hover {
-            background: #172B66;
-            transform: translateY(-1px);
-        }
-
-        .estado {
-            min-height: 22px;
-            margin: 0;
-            color: #166534;
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        @media (max-width: 620px) {
-            .pagina {
-                width: min(100% - 28px, 920px);
-            }
-
-            .barra-navegacion {
-                display: grid;
-                min-height: 0;
-                grid-template-columns: 1fr;
-                justify-items: center;
-                gap: 4px;
-                padding: 8px 0 12px;
-            }
-
-            .marca {
-                position: static;
-                grid-row: 2;
-                font-size: 21px;
-                transform: none;
-            }
-
-            .volver {
-                position: static;
-                grid-row: 1;
-                justify-self: start;
-                font-size: 13px;
-            }
-
-            .encabezado {
-                border-radius: 18px;
-            }
-
-            .fila,
-            .acciones {
-                grid-template-columns: 1fr;
-            }
-
-            .acciones {
-                display: grid;
-            }
-
-            .boton {
-                width: 100%;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                transition-duration: .01ms !important;
-            }
-        }
-    </style>
+    <title>InnoCR | Buzón de sugerencias</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
     <header class="pagina barra-navegacion">
-        <a class="marca" href="/servicios/index.html" aria-label="InnoCR, servicios">
+        <a class="marca" id="marca" href="/servicios/index.html" aria-label="InnoCR, servicios">
             <span>Buzón</span> Inno<span>CR</span>
         </a>
-        <a class="volver" href="/servicios/index.html">← Atrás</a>
+        <a class="volver" id="volver" href="/servicios/index.html">← Atrás</a>
     </header>
 
     <main class="pagina">
         <section class="encabezado" aria-labelledby="titulo-buzon">
-            <h1 id="titulo-buzon">Cuentanos tus sugerencias</h1>
-            <p>Tu opinión nos ayuda a mejorar nuestros servicios y crear nuevas soluciones.</p>
+            <h1 id="titulo-buzon">Cuéntanos tus sugerencias</h1>
+            <p id="subtitulo-buzon">Tu opinión nos ayuda a mejorar nuestros servicios y crear nuevas soluciones.</p>
         </section>
 
-        <form class="formulario" id="form-buzon">
+        <form class="formulario" id="form-buzon" novalidate>
+            <div class="fila">
+                <div class="campo">
+                    <label for="tipo">Tipo de comentario</label>
+                    <select id="tipo" name="tipo" required>
+                        <option value="" selected disabled>Selecciona una opción</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="calificacion">Experiencia general</label>
+                    <select id="calificacion" name="calificacion" required>
+                        <option value="" selected disabled>Selecciona una valoración</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="mensaje">Tu comentario</label>
+                <textarea id="mensaje" name="mensaje" minlength="10" maxlength="1500" required
+                    placeholder="Cuéntanos tu experiencia o comparte tu sugerencia..."></textarea>
+                <p class="ayuda" id="ayuda-comentario">Máximo 1 500 caracteres.</p>
+            </div>
+
             <div class="fila">
                 <div class="campo">
                     <label for="nombre">Nombre <span class="opcional">(opcional)</span></label>
@@ -314,86 +61,71 @@
                 </div>
             </div>
 
-            <div class="fila">
-                <div class="campo">
-                    <label for="tipo">Tipo de comentario</label>
-                    <select id="tipo" name="tipo" required>
-                        <option value="" selected disabled>Selecciona una opción</option>
-                        <option value="Sugerencia">Sugerencia</option>
-                        <option value="Comentario positivo">Comentario positivo</option>
-                        <option value="Problema o dificultad">Problema o dificultad</option>
-                        <option value="Nuevo servicio">Propuesta de nuevo servicio</option>
-                        <option value="Otro">Otro</option>
-                    </select>
-                </div>
-                <div class="campo">
-                    <label for="calificacion">Experiencia general</label>
-                    <select id="calificacion" name="calificacion" required>
-                        <option value="" selected disabled>Selecciona una valoración</option>
-                        <option value="1 - Necesita mejorar">1 - Necesita mejorar</option>
-                        <option value="2 - Regular">2 - Regular</option>
-                        <option value="3 - Buena">3 - Buena</option>
-                        <option value="4 - Muy buena">4 - Muy buena</option>
-                        <option value="5 - Excelente">5 - Excelente</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="campo">
-                <label for="mensaje">Tu comentario</label>
-                <textarea id="mensaje" name="mensaje" minlength="10" maxlength="1500" required
-                    placeholder="Cuéntanos tu experiencia o comparte tu sugerencia..."></textarea>
-                <p class="ayuda">Máximo 1 500 caracteres.</p>
-            </div>
-
             <p class="estado" id="estado-formulario" role="status" aria-live="polite"></p>
 
             <div class="acciones">
-                <p class="privacidad">
-                    Tus datos se usan únicamente para atender tu comentario. No publicamos ni compartimos la información.
+                <p class="privacidad" id="privacidad">
+                    Tus datos se usan únicamente para atender tu comentario. No publicamos ni compartimos la
+                    información.
                 </p>
-                <button class="boton" type="submit">Enviar sugerencia</button>
+                <button class="boton" id="boton-enviar" type="submit">Enviar sugerencia</button>
             </div>
         </form>
     </main>
 
-    <script>
-        const formulario = document.getElementById("form-buzon");
-        const estado = document.getElementById("estado-formulario");
+    <!-- ===== Modal de envío (espera) ===== -->
+    <div class="modal-overlay" id="modal-espera" role="dialog" aria-modal="true" aria-labelledby="modal-espera-titulo"
+        hidden>
+        <div class="modal modal-espera">
+            <div class="spinner" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </div>
+            <h2 class="modal-titulo" id="modal-espera-titulo">Enviando tu sugerencia…</h2>
+            <p class="modal-texto" id="modal-espera-texto">Esto solo tomará un momento.</p>
+        </div>
+    </div>
 
-        formulario.addEventListener("submit", function (event) {
-            event.preventDefault();
+    <!-- ===== Modal de éxito ===== -->
+    <div class="modal-overlay" id="modal-exito" role="dialog" aria-modal="true" aria-labelledby="modal-exito-titulo"
+        hidden>
+        <div class="modal modal-exito">
+            <div class="icono-exito" aria-hidden="true">
+                <svg viewBox="0 0 52 52" width="64" height="64">
+                    <circle class="circulo" cx="26" cy="26" r="24" fill="none" />
+                    <path class="check" fill="none" d="M14 27 l8 8 l16 -16" />
+                </svg>
+            </div>
+            <h2 class="modal-titulo" id="modal-exito-titulo">¡Gracias por tu sugerencia!</h2>
+            <p class="modal-texto" id="modal-exito-texto">
+                Tu opinión es muy valiosa para nosotros. La revisaremos con atención.
+            </p>
+            <button class="boton boton-continuar" id="boton-continuar" type="button">Continuar</button>
+        </div>
+    </div>
 
-            if (!formulario.checkValidity()) {
-                formulario.reportValidity();
-                return;
-            }
+    <!-- ===== Modal de error ===== -->
+    <div class="modal-overlay" id="modal-error" role="dialog" aria-modal="true" aria-labelledby="modal-error-titulo"
+        hidden>
+        <div class="modal modal-error">
+            <div class="icono-error" aria-hidden="true">
+                <svg viewBox="0 0 52 52" width="64" height="64">
+                    <circle class="circulo" cx="26" cy="26" r="24" fill="none" />
+                    <path class="equis" fill="none" d="M17 17 L35 35 M35 17 L17 35" />
+                </svg>
+            </div>
+            <h2 class="modal-titulo" id="modal-error-titulo">No se pudo enviar</h2>
+            <p class="modal-texto" id="modal-error-texto">
+                Ocurrió un problema al enviar tu sugerencia. Inténtalo de nuevo.
+            </p>
+            <div class="modal-acciones">
+                <button class="boton boton-secundario" id="boton-reintentar" type="button">Reintentar</button>
+                <button class="boton" id="boton-cerrar-error" type="button">Cerrar</button>
+            </div>
+        </div>
+    </div>
 
-            const datos = new FormData(formulario);
-            const nombre = datos.get("nombre").trim();
-            const correo = datos.get("correo").trim();
-            const tipo = datos.get("tipo");
-            const calificacion = datos.get("calificacion");
-            const mensaje = datos.get("mensaje").trim();
-
-            const texto = [
-                "Hola, quiero compartir una opinión para InnoCR.",
-                "",
-                "Tipo: " + tipo,
-                "Experiencia: " + calificacion,
-                "Nombre: " + (nombre || "No indicado"),
-                "Correo: " + (correo || "No indicado"),
-                "",
-                "Comentario:",
-                mensaje
-            ].join("\n");
-
-            const asunto = encodeURIComponent("Buzón de sugerencias InnoCR");
-            const cuerpo = encodeURIComponent(texto);
-            estado.textContent = "Abriendo tu aplicación de correo...";
-            window.location.href = "mailto:info@innocr.com?subject=" + asunto + "&body=" + cuerpo;
-        });
-    </script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
 </body>
 
 </html>

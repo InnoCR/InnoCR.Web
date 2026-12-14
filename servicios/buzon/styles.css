@@ -1,0 +1,492 @@
+/* buzon.css */
+
+:root {
+    color-scheme: light;
+    --primario: #0F172A;
+    --secundario: #1E3A8A;
+    --acento: #F97316;
+    --fondo: #FFFFFF;
+    --fondo-suave: #F8FAFC;
+    --texto: #334155;
+    --texto-suave: #64748B;
+    --borde: #E2E8F0;
+    --radio: 18px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--texto);
+    background: var(--fondo-suave);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+}
+
+.pagina {
+    width: min(100% - 40px, 920px);
+    margin: 0 auto;
+}
+
+.barra-navegacion {
+    position: relative;
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.marca,
+.volver {
+    color: var(--primario);
+    text-decoration: none;
+}
+
+.marca {
+    position: absolute;
+    left: 50%;
+    font-size: 24px;
+    font-weight: 850;
+    letter-spacing: -.8px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.marca span {
+    color: var(--acento);
+}
+
+.volver {
+    display: inline-flex;
+    position: absolute;
+    left: 0;
+    min-height: 38px;
+    align-items: center;
+    padding: 7px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    color: var(--secundario);
+    background: var(--fondo);
+    font-size: 14px;
+    font-weight: 750;
+    transition: all .2s ease;
+}
+
+.volver:hover {
+    color: #fff;
+    border-color: var(--secundario);
+    background: var(--secundario);
+}
+
+.volver:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--secundario);
+    outline-offset: 2px;
+    border-color: var(--secundario);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--secundario);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    outline: none;
+}
+
+.encabezado {
+    margin-bottom: 22px;
+    padding: clamp(30px, 7vw, 52px) 28px;
+    border-radius: 24px;
+    color: #fff;
+    background: linear-gradient(125deg, #0F172A, #1E3A8A);
+    text-align: center;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: clamp(30px, 6vw, 46px);
+    letter-spacing: -1.2px;
+    line-height: 1.1;
+}
+
+.encabezado p {
+    max-width: 590px;
+    margin: 14px auto 0;
+    color: #E2E8F0;
+}
+
+main {
+    padding-bottom: 48px;
+}
+
+.formulario {
+    display: grid;
+    gap: 18px;
+    padding: 28px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--fondo);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .08);
+}
+
+.fila {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.campo {
+    display: grid;
+    gap: 7px;
+}
+
+label {
+    color: var(--primario);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.opcional {
+    color: var(--texto-suave);
+    font-weight: 500;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    color: var(--texto);
+    background: var(--fondo);
+    font: inherit;
+}
+
+input,
+select {
+    min-height: 46px;
+    padding: 0 12px;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+    padding: 12px;
+}
+
+.ayuda {
+    margin: -2px 0 0;
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+.acciones {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.privacidad {
+    max-width: 520px;
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+.boton {
+    min-height: 46px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 18px;
+    color: #fff;
+    background: var(--secundario);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.boton:hover {
+    background: #172B66;
+    transform: translateY(-1px);
+}
+
+.boton:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.estado {
+    min-height: 22px;
+    margin: 0;
+    color: #166534;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.estado.error {
+    color: #B91C1C;
+}
+
+.estado.enviando {
+    color: var(--secundario);
+}
+
+@media (max-width: 620px) {
+    .pagina {
+        width: min(100% - 28px, 920px);
+    }
+
+    .barra-navegacion {
+        display: grid;
+        min-height: 0;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 4px;
+        padding: 8px 0 12px;
+    }
+
+    .marca {
+        position: static;
+        grid-row: 2;
+        font-size: 21px;
+        transform: none;
+    }
+
+    .volver {
+        position: static;
+        grid-row: 1;
+        justify-self: start;
+        font-size: 13px;
+    }
+
+    .encabezado {
+        border-radius: 18px;
+    }
+
+    .fila,
+    .acciones {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones {
+        display: grid;
+    }
+
+    .boton {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ===================== MODALES ===================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, .55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-overlay.visible {
+    opacity: 1;
+}
+
+.modal {
+    width: min(100%, 420px);
+    padding: 32px 28px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, .25);
+    text-align: center;
+    transform: translateY(12px) scale(.97);
+    opacity: 0;
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .25s ease;
+}
+
+.modal-overlay.visible .modal {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.modal-titulo {
+    margin: 18px 0 8px;
+    color: var(--primario);
+    font-size: 20px;
+    letter-spacing: -.4px;
+}
+
+.modal-texto {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.modal-acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+    justify-content: center;
+}
+
+.boton-secundario {
+    background: #E2E8F0;
+    color: var(--primario);
+}
+
+.boton-secundario:hover {
+    background: #CBD5E1;
+}
+
+.boton-continuar {
+    margin-top: 22px;
+    width: 100%;
+}
+
+/* ---------- Spinner de espera ---------- */
+.spinner {
+    display: inline-flex;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.spinner span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--secundario);
+    animation: rebote 1.2s infinite ease-in-out both;
+}
+
+.spinner span:nth-child(1) {
+    animation-delay: -0.24s;
+}
+
+.spinner span:nth-child(2) {
+    animation-delay: -0.12s;
+}
+
+.spinner span:nth-child(3) {
+    animation-delay: 0s;
+}
+
+@keyframes rebote {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(.6);
+        opacity: .5;
+    }
+
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ---------- Icono de éxito animado ---------- */
+.icono-exito .circulo,
+.icono-error .circulo {
+    stroke: #16A34A;
+    stroke-width: 3;
+    stroke-dasharray: 151;
+    stroke-dashoffset: 151;
+    animation: dibujar-circulo .6s ease forwards;
+}
+
+.icono-exito .check {
+    stroke: #16A34A;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 36;
+    stroke-dashoffset: 36;
+    animation: dibujar-check .35s .55s ease forwards;
+}
+
+@keyframes dibujar-circulo {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes dibujar-check {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ---------- Icono de error ---------- */
+.icono-error .circulo {
+    stroke: #DC2626;
+}
+
+.icono-error .equis {
+    stroke: #DC2626;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+    animation: dibujar-check .35s .55s ease forwards;
+}
+
+/* ---------- Accesibilidad ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+    .modal,
+    .modal-overlay,
+    .spinner span,
+    .icono-exito .circulo,
+    .icono-exito .check,
+    .icono-error .circulo,
+    .icono-error .equis {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal {
+        padding: 26px 20px;
+    }
+
+    .modal-acciones {
+        flex-direction: column-reverse;
+    }
+
+    .modal-acciones .boton {
+        width: 100%;
+    }
+}
