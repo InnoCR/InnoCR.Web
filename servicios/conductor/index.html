@@ -27,12 +27,12 @@
                 <a class="marca" href="/servicios/index.html" aria-label="InnoCR, servicios">
                     <span>Conductor</span> Inno<span>CR</span>
                 </a>
-                <a class="volver" href="/servicios/index.html"
-                    onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = '/servicios/index.html'; } return false;">← Atrás</a>
+                <a class="volver" href="/servicios/index.html">← Atrás</a>
             </header>
 
             <div class="contenido">
-                <h2 class="titulo-pantalla" style="margin-bottom:14px;">¿En qué te podemos ayudar hoy?</h2>
+                <h2 class="titulo-pantalla" style="margin-bottom:14px;"
+                    data-frases-rotativas="¿En qué te podemos ayudar hoy?|¿Vas a pagar un entero para tu prueba?|¿Buscas resúmenes para estudiar?|¿Necesitas información sobre licencias?">¿En qué te podemos ayudar hoy?</h2>
 
                 <div id="hub-categorias"></div>
 
@@ -152,6 +152,7 @@
     <script src="js/data.js"></script>
     <script src="js/utils.js"></script>
     <script src="js/app.js"></script>
+    <script src="../frases-rotativas.js"></script>
     <script src="../contacto-flotante.js"
         data-whatsapp-message="Hola, tengo una consulta sobre los servicios de Conductor InnoCR."
         data-feedback-url="../buzon/index.html"></script>

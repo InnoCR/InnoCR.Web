@@ -6,8 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-adsense-account" content="ca-pub-9706372539729811">
     <title>Emprendedor InnoCR | Servicios y Asesoría para tu negocio en Costa Rica</title>
-    <meta name="description"
-        content="Facturación electrónica, tarjeta de presentación web, asesoría SICOP y más.">
+    <meta name="description" content="Facturación electrónica, tarjeta de presentación web, asesoría SICOP y más.">
 
     <!-- Etiquetas Open Graph para WhatsApp -->
     <meta property="og:title" content="Emprendedor InnoCR - Servicios y Asesoría para tu negocio">
@@ -30,12 +29,13 @@
                 <a class="marca" href="/servicios/index.html" aria-label="InnoCR, servicios">
                     <span>Emprendedor</span> Inno<span>CR</span>
                 </a>
-                <a class="volver" href="/servicios/index.html"
-                    onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = '/servicios/index.html'; } return false;">← Atrás</a>
+                <a class="volver" href="/servicios/index.html">← Atrás</a>
             </header>
 
             <div class="contenido">
-                <h2 class="titulo-pantalla" style="margin-bottom:14px;">¿En qué te podemos ayudar hoy?</h2>
+                <h2 class="titulo-pantalla" style="margin-bottom:14px;"
+                    data-frases-rotativas="¿En qué te podemos ayudar hoy?|¿Necesitas apoyo con la contabilidad?|¿Quieres crear la identidad de tu marca?|¿Buscas fortalecer la presencia digital de tu negocio?">
+                    ¿En qué te podemos ayudar hoy?</h2>
 
                 <div id="hub-categorias"></div>
 
@@ -157,8 +157,8 @@
                 <div class="cookie-banner-botones">
                     <button class="cookie-btn cookie-btn-minimo" onclick="aceptarCookies('minimum')"
                         type="button">Aceptar lo mínimo</button>
-                    <button class="cookie-btn cookie-btn-aceptar" onclick="aceptarCookies('all')"
-                        type="button">Aceptar todo</button>
+                    <button class="cookie-btn cookie-btn-aceptar" onclick="aceptarCookies('all')" type="button">Aceptar
+                        todo</button>
                 </div>
             </div>
         </div>
@@ -168,6 +168,7 @@
     <script src="js/data.js"></script>
     <script src="js/utils.js"></script>
     <script src="js/app.js"></script>
+    <script src="../frases-rotativas.js"></script>
     <script src="../contacto-flotante.js"
         data-whatsapp-message="Hola, tengo una consulta sobre los servicios de Emprendedor InnoCR."
         data-feedback-url="../buzon/index.html"></script>

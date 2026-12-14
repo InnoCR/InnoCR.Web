@@ -7,12 +7,16 @@
     <meta name="google-adsense-account" content="ca-pub-9706372539729811">
     <meta name="theme-color" content="#0F172A">
     <meta name="description"
-        content="Conoce los servicios de InnoCR: conductores, currículums, emprendedores, catálogos PDF y enlaces de WhatsApp en Costa Rica.">
-    <meta property="og:title" content="Servicios InnoCR | Soluciones para avanzar">
+        content="Descubre nuestros servicios, soluciones diseñadas para ayudarte.">
+
+    <title>InnoCR | Servicios</title>
+
+   <!-- Etiquetas Open Graph para WhatsApp -->
+    <meta property="og:title" content="InnoCR - Servicios">
     <meta property="og:description"
-        content="Encuentra el servicio de InnoCR que necesitas: conductor, currículum o emprendedor.">
+        content="Descubre nuestros servicios, soluciones diseñadas para ayudarte.">
+    <meta property="og:image" content="https://innocr.com/servicios/assets/img/anuncio.jpg">
     <meta property="og:type" content="website">
-    <title>Servicios InnoCR | Soluciones para avanzar</title>
 
     <style>
         :root {
@@ -168,6 +172,38 @@
             font-size: clamp(16px, 2.5vw, 18px);
         }
 
+        .hero-accion {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+            padding: 0 20px;
+            border-radius: 10px;
+            color: var(--primario);
+            background: #fff;
+            font-size: 15px;
+            font-weight: 750;
+            text-decoration: none;
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .hero-accion:hover {
+            transform: translateY(-2px);
+            background: #FFF7ED;
+        }
+
+        .hero-accion:focus-visible {
+            outline: 3px solid #FDBA74;
+            outline-offset: 4px;
+        }
+
+        .hero-accion svg {
+            width: 18px;
+            height: 18px;
+        }
+
         .servicios {
             padding: 54px 0 62px;
         }
@@ -302,6 +338,23 @@
             border: 1px solid var(--borde);
             border-radius: var(--radio);
             background: var(--fondo);
+        }
+
+        .seccion-redes {
+            padding: 0 0 42px;
+            text-align: center;
+        }
+
+        .seccion-redes h2 {
+            margin: 0;
+            color: var(--primario);
+            font-size: 20px;
+        }
+
+        .seccion-redes p {
+            margin: 5px 0 16px;
+            color: var(--texto-suave);
+            font-size: 14px;
         }
 
         .franja-contacto h2 {
@@ -748,20 +801,26 @@
         <section class="pagina hero" id="inicio" aria-labelledby="titulo-principal">
             <div class="hero-contenido">
                 <span class="etiqueta">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M12 3v18M3 12h18" />
-                    </svg>
-                    Servicios InnoCR
+                    ¿En qué te podemos ayudar hoy?
                 </span>
-                <h1 id="titulo-principal">Soluciones para avanzar</h1>
-                <p>Elige el área que necesitas y encuentra el apoyo adecuado para tu próximo paso.</p>
+                <h1 id="titulo-principal">Conoce nuestros servicios</h1>
+                <p>
+                    Explora las opciones y elige por dónde empezar.
+                </p>
+                <a class="hero-accion" href="#servicios">
+                    Explorar servicios
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-7-7 7 7-7 7" />
+                    </svg>
+                </a>
             </div>
         </section>
 
         <section class="pagina servicios" id="servicios" aria-labelledby="titulo-servicios">
             <div class="encabezado-servicios">
-                <h2 id="titulo-servicios">¿En qué podemos ayudarte?</h2>
-                <p>Explora nuestros servicios y comienza cuando estés listo.</p>
+                <h2 id="titulo-servicios">Encuentra una opción para lo que necesitas</h2>
+                <p>Elige el tema que se parece a lo que buscas y descubre las opciones disponibles.</p>
             </div>
 
             <div class="rejilla-servicios">
@@ -773,11 +832,13 @@
                             <path d="M14 2v6h6M8 13h8m-8 4h8" />
                         </svg>
                     </span>
-                    <span class="categoria-servicio">Crecimiento profesional</span>
-                    <h3>Currículum</h3>
-                    <p>Prepara tu currículum o una carta de recomendación lista para compartir.</p>
+                    <span class="categoria-servicio">Empleo y perfil profesional</span>
+                    <h3>Prepara tu currículum</h3>
+                    <p>
+                        Completa la información de tu perfil y gestiona la creación de un currículum profesional.
+                    </p>
                     <span class="tarjeta-accion">
-                        Crear documentos
+                        Ver opciones de currículum
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 12h14m-7-7 7 7-7 7" />
@@ -795,10 +856,9 @@
                             <circle cx="16.5" cy="14.5" r="1" />
                         </svg>
                     </span>
-                    <span class="categoria-servicio">Trámites</span>
-                    <h3>Conductor</h3>
-                    <p>Trámites y servicios para conductores o futuros conductores en Costa Rica, coordinados de forma
-                        sencilla.</p>
+                    <span class="categoria-servicio">Trámites y conducción</span>
+                    <h3>Recursos para conductores</h3>
+                    <p>Encuentra información, materiales de estudio y opciones para tus gestiones como conductor.</p>
                     <span class="tarjeta-accion">
                         Explorar servicios
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -815,9 +875,11 @@
                             <path d="M3 21h18M5 21V7l8-4v18m0-12h6v12M8 9v.01M8 12v.01M8 15v.01m6-1h2m-2 3h2" />
                         </svg>
                     </span>
-                    <span class="categoria-servicio">Gestión de negocio</span>
-                    <h3>Emprendedor</h3>
-                    <p>Herramientas y asesoría para impulsar tu negocio, desde facturación hasta presencia web.</p>
+                    <span class="categoria-servicio">Emprendimiento y negocio</span>
+                    <h3>Haz crecer tu negocio</h3>
+                    <p>
+                        Explora recursos para tu emprendimiento, como facturación electrónica, SICOP y presencia web.
+                    </p>
                     <span class="tarjeta-accion">
                         Impulsar mi negocio
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -835,9 +897,9 @@
                             <path d="M16 3v5h5M8 13h8M8 17h8" />
                         </svg>
                     </span>
-                    <span class="categoria-servicio">Ventas y catálogo</span>
-                    <h3>Catálogo PDF</h3>
-                    <p>Crea un catálogo con tus productos, precios y contacto directo por WhatsApp.</p>
+                    <span class="categoria-servicio">Ventas y presentación</span>
+                    <h3>Arma tu catálogo en PDF</h3>
+                    <p>Presenta tus productos o servicios, agrega precios y facilita el contacto por WhatsApp.</p>
                     <span class="tarjeta-accion">
                         Crear mi catálogo
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -855,9 +917,11 @@
                             <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71" />
                         </svg>
                     </span>
-                    <span class="categoria-servicio">Comunicación directa</span>
-                    <h3>Enlaces de WhatsApp</h3>
-                    <p>Crea un enlace con tu número y un mensaje listo para compartir con tus amigos o clientes.</p>
+                    <span class="categoria-servicio">Comunicación con clientes</span>
+                    <h3>Comparte tu WhatsApp</h3>
+                    <p>
+                        Genera un enlace con tu número y un mensaje para que tus clientes puedan escribirte fácilmente.
+                    </p>
                     <span class="tarjeta-accion">
                         Crear mi enlace
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -879,8 +943,8 @@
                     </svg>
                 </span>
                 <div>
-                    <h2 id="titulo-buzon">Tu opinión es importante para nosotros</h2>
-                    <p>Cuéntanos qué podemos mejorar, qué te ha gustado o qué servicio te gustaría ver.</p>
+                    <h2 id="titulo-buzon">¿No encuentras lo que necesitas?</h2>
+                    <p>Cuéntanos qué servicio te gustaría encontrar o cómo podemos mejorar.</p>
                 </div>
             </div>
             <a class="boton-buzon" href="buzon/index.html">
@@ -894,44 +958,49 @@
 
         <section class="pagina franja-contacto" id="contacto" aria-labelledby="titulo-contacto">
             <div>
-                <h2 id="titulo-contacto">¿Tienes dudas?</h2>
-                <p>Escríbenos por WhatsApp; con gusto te orientamos.</p>
+                <h2 id="titulo-contacto">¿Necesitas ayuda para elegir?</h2>
+                <p>Cuéntanos qué buscas y te orientamos sobre las opciones disponibles.</p>
             </div>
             <a class="boton-whatsapp" href="https://wa.me/50670373820" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path
                         d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.7-8.4ZM12.1 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.8 1 1-3.7-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12.1 2c2.7 0 5.2 1.1 7.1 2.9A9.9 9.9 0 0 1 22 12c0 5.5-4.5 10-9.9 10Zm5.5-7.5c-.3-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.5-.9-2-.2-.5-.5-.4-.7-.4H8c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.3-.6-.4Z" />
                 </svg>
-                Escribir por WhatsApp
+                Consultar por WhatsApp
             </a>
+        </section>
+
+        <section class="pagina seccion-redes" aria-labelledby="titulo-redes">
+            <h2 id="titulo-redes">Síguenos en nuestras redes sociales</h2>
+            <p>Conecta con InnoCR y descubre nuestras publicaciones y novedades.</p>
+            <nav class="redes" aria-label="Redes sociales de InnoCR">
+                <a href="https://www.facebook.com/Innocr2018" target="_blank" rel="noopener noreferrer"
+                    aria-label="Facebook de InnoCR">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.9H7V13h2.8v8h3.7Z" />
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/innocostarica" target="_blank" rel="noopener noreferrer"
+                    aria-label="Instagram de InnoCR">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M17.5 6.5h.01" />
+                    </svg>
+                </a>
+                <a href="https://www.youtube.com/@InnoCostaRica" target="_blank" rel="noopener noreferrer"
+                    aria-label="YouTube de InnoCR">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+                    </svg>
+                </a>
+            </nav>
         </section>
     </main>
 
     <footer class="pagina">
-        <nav class="redes" aria-label="Redes sociales de InnoCR">
-            <a href="https://www.facebook.com/Innocr2018" target="_blank" rel="noopener noreferrer"
-                aria-label="Facebook de InnoCR">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path
-                        d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.9H7V13h2.8v8h3.7Z" />
-                </svg>
-            </a>
-            <a href="https://www.instagram.com/innocostarica" target="_blank" rel="noopener noreferrer"
-                aria-label="Instagram de InnoCR">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M17.5 6.5h.01" />
-                </svg>
-            </a>
-            <a href="https://www.youtube.com/@InnoCostaRica" target="_blank" rel="noopener noreferrer"
-                aria-label="YouTube de InnoCR">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path
-                        d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
-                </svg>
-            </a>
-        </nav>
         <a class="enlace-cookies" href="#politica-cookies" id="abrir-modal-cookies">Política de Cookies</a>
         <p class="copyright">&copy; <span id="anio-actual"></span> InnoCR. Todos los derechos reservados.</p>
     </footer>
