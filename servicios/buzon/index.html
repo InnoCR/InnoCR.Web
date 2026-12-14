@@ -7,7 +7,7 @@
     <meta name="google-adsense-account" content="ca-pub-9706372539729811">
     <meta name="theme-color" content="#0F172A">
     <meta name="description" content="Comparte sugerencias y comentarios con InnoCR.">
-    <title>InnoCR | Buzón de sugerencias</title>
+    <title>Buzón de sugerencias | InnoCR</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -26,21 +26,24 @@
         </section>
 
         <form class="formulario" id="form-buzon" novalidate>
-            <div class="fila">
-                <div class="campo">
-                    <label for="tipo">Tipo de comentario</label>
-                    <select id="tipo" name="tipo" required>
-                        <option value="" selected disabled>Selecciona una opción</option>
-                    </select>
-                </div>
-                <div class="campo">
-                    <label for="calificacion">Experiencia general</label>
-                    <select id="calificacion" name="calificacion" required>
-                        <option value="" selected disabled>Selecciona una valoración</option>
-                    </select>
-                </div>
+
+            <!-- 1) Experiencia general -->
+            <div class="campo">
+                <label for="calificacion">¿Cómo ha sido tu experiencia en general?</label>
+                <select id="calificacion" name="calificacion" required>
+                    <option value="" selected disabled>Selecciona una valoración</option>
+                </select>
             </div>
 
+            <!-- 2) Tipo de comentario -->
+            <div class="campo">
+                <label for="tipo">Tipo de comentario</label>
+                <select id="tipo" name="tipo" required>
+                    <option value="" selected disabled>Selecciona una opción</option>
+                </select>
+            </div>
+
+            <!-- 3) Comentario -->
             <div class="campo">
                 <label for="mensaje">Tu comentario</label>
                 <textarea id="mensaje" name="mensaje" minlength="10" maxlength="1500" required
@@ -48,6 +51,7 @@
                 <p class="ayuda" id="ayuda-comentario">Máximo 1 500 caracteres.</p>
             </div>
 
+            <!-- 4) Datos de contacto -->
             <div class="fila">
                 <div class="campo">
                     <label for="nombre">Nombre <span class="opcional">(opcional)</span></label>
@@ -59,6 +63,20 @@
                     <input id="correo" name="correo" type="email" maxlength="120" autocomplete="email"
                         placeholder="tu@correo.com">
                 </div>
+            </div>
+
+            <!-- Teléfono con código de país -->
+            <div class="campo">
+                <label for="telefono">Teléfono <span class="opcional">(opcional)</span></label>
+                <div class="telefono-grupo">
+                    <span class="telefono-signo" aria-hidden="true">+</span>
+                    <input id="telefono-prefijo" name="telefono_prefijo" type="tel" inputmode="numeric" maxlength="4"
+                        value="506" autocomplete="tel-country-code" aria-label="Código de país">
+                    <span class="telefono-separador" aria-hidden="true"></span>
+                    <input id="telefono" name="telefono" type="tel" inputmode="numeric" maxlength="12"
+                        autocomplete="tel-national" placeholder="8888-8888" aria-describedby="telefono-ayuda">
+                </div>
+                <p class="ayuda telefono-ayuda" id="telefono-ayuda">Costa Rica (506)</p>
             </div>
 
             <p class="estado" id="estado-formulario" role="status" aria-live="polite"></p>

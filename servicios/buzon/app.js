@@ -1,5 +1,6 @@
 // app.js
 // Lógica del Buzón de Sugerencias de InnoCR con modales animados.
+// Depende de data.js (CONFIG_BUZON, TEXTOS_BUZON, OPCIONES_*, TELEFONO_PREFIJO).
 
 (function () {
     "use strict";
@@ -8,12 +9,16 @@
     const form = document.getElementById("form-buzon");
     const estado = document.getElementById("estado-formulario");
     const botonEnviar = document.getElementById("boton-enviar");
+
     const selectTipo = document.getElementById("tipo");
     const selectCalificacion = document.getElementById("calificacion");
     const inputNombre = document.getElementById("nombre");
     const inputCorreo = document.getElementById("correo");
+    const inputTelefono = document.getElementById("telefono");
+    const inputTelefonoPrefijo = document.getElementById("telefono-prefijo");
     const textareaMensaje = document.getElementById("mensaje");
 
+    // Modales
     const modalEspera = document.getElementById("modal-espera");
     const modalExito = document.getElementById("modal-exito");
     const modalError = document.getElementById("modal-error");
@@ -36,23 +41,20 @@
             if (op.selected) option.selected = true;
             select.appendChild(option);
         });
-        console.log("Select poblado:", select.id, "→", opciones.length, "opciones");
     }
 
     function poblarSelects() {
-        // Verificación defensiva: si data.js no cargó, avisamos en consola
         if (typeof window.OPCIONES_TIPO_COMENTARIO === "undefined") {
             console.error("OPCIONES_TIPO_COMENTARIO no está definido. Revisa data.js");
         }
         if (typeof window.OPCIONES_EXPERIENCIA === "undefined") {
             console.error("OPCIONES_EXPERIENCIA no está definido. Revisa data.js");
         }
-
         poblarSelect(selectTipo, window.OPCIONES_TIPO_COMENTARIO);
         poblarSelect(selectCalificacion, window.OPCIONES_EXPERIENCIA);
     }
 
-    // ---------- Aplicar textos ----------
+    // ---------- Aplicar textos desde data.js ----------
     function aplicarTextos() {
         if (typeof window.TEXTOS_BUZON === "undefined") {
             console.error("TEXTOS_BUZON no está definido. Revisa data.js");
@@ -87,6 +89,7 @@
         if (t.placeholders) {
             if (inputNombre) inputNombre.placeholder = t.placeholders.nombre;
             if (inputCorreo) inputCorreo.placeholder = t.placeholders.correo;
+            if (inputTelefono) inputTelefono.placeholder = t.placeholders.telefono;
             if (textareaMensaje) textareaMensaje.placeholder = t.placeholders.mensaje;
         }
 
@@ -111,7 +114,7 @@
     function abrirModal(modal) {
         if (!modal) return;
         modal.hidden = false;
-        void modal.offsetWidth;
+        void modal.offsetWidth; // forzar reflow para la transición
         modal.classList.add("visible");
     }
 
@@ -138,20 +141,63 @@
         botonEnviar.setAttribute("aria-busy", bloquear ? "true" : "false");
     }
 
-    // ---------- Payload ----------
+    // ---------- Teléfono: máscara y prefijo editable ----------
+    function configurarTelefono() {
+        // Máscara del número local: solo dígitos, formato 8888-8888
+        if (inputTelefono) {
+            inputTelefono.addEventListener("input", function () {
+                let v = inputTelefono.value.replace(/\D/g, "").slice(0, 8);
+                if (v.length > 4) {
+                    v = v.slice(0, 4) + "-" + v.slice(4);
+                }
+                inputTelefono.value = v;
+            });
+        }
+
+        // Prefijo: solo dígitos, máximo 4; si queda vacío, restaura 506 al salir
+        if (inputTelefonoPrefijo) {
+            inputTelefonoPrefijo.addEventListener("input", function () {
+                inputTelefonoPrefijo.value = inputTelefonoPrefijo.value
+                    .replace(/\D/g, "")
+                    .slice(0, 4);
+            });
+            inputTelefonoPrefijo.addEventListener("blur", function () {
+                if (!inputTelefonoPrefijo.value.trim()) {
+                    inputTelefonoPrefijo.value = "506";
+                }
+            });
+        }
+    }
+
+    // ---------- Construir payload ----------
     function construirPayload() {
+        // Prefijo: solo dígitos, por defecto 506
+        const prefijoRaw = inputTelefonoPrefijo
+            ? inputTelefonoPrefijo.value.replace(/\D/g, "")
+            : "";
+        const prefijo = prefijoRaw || "506";
+
+        // Teléfono local: solo dígitos
+        const telLocal = inputTelefono
+            ? inputTelefono.value.replace(/\D/g, "")
+            : "";
+
+        const telefonoCompleto = telLocal ? "+" + prefijo + telLocal : "";
+
         return {
-            tipo_comentario: selectTipo.value.trim(),
-            comentario: textareaMensaje.value.trim(),
-            experiencia: selectCalificacion.value.trim(),
-            nombre: inputNombre.value.trim(),
-            correo: inputCorreo.value.trim(),
+            tipo_comentario: selectTipo ? selectTipo.value.trim() : "",
+            comentario: textareaMensaje ? textareaMensaje.value.trim() : "",
+            experiencia: selectCalificacion ? selectCalificacion.value.trim() : "",
+            nombre: inputNombre ? inputNombre.value.trim() : "",
+            correo: inputCorreo ? inputCorreo.value.trim() : "",
+            telefono: telefonoCompleto,
         };
     }
 
-    // ---------- Envío ----------
+    // ---------- Envío al Web App ----------
     async function enviarAlWebApp(payload) {
         const url = window.CONFIG_BUZON.WEB_APP_URL;
+
         if (!url || url.indexOf("TU_DEPLOYMENT_ID") !== -1) {
             throw new Error("WEB_APP_URL no configurada");
         }
@@ -169,9 +215,12 @@
                 redirect: "follow",
                 signal: controlador.signal,
             });
+
             clearTimeout(timeoutId);
 
-            if (!respuesta.ok) throw new Error("HTTP " + respuesta.status);
+            if (!respuesta.ok) {
+                throw new Error("HTTP " + respuesta.status);
+            }
 
             const texto = await respuesta.text();
             let data = null;
@@ -180,9 +229,11 @@
             } catch (e) {
                 return { success: true, raw: texto };
             }
+
             if (data && data.success === false) {
                 throw new Error(data.message || "El servidor rechazó la petición");
             }
+
             return data || { success: true };
         } catch (error) {
             clearTimeout(timeoutId);
@@ -199,6 +250,7 @@
             "Experiencia: " + (payload.experiencia || "No indicado"),
             "Nombre: " + (payload.nombre || "No indicado"),
             "Correo: " + (payload.correo || "No indicado"),
+            "Teléfono: " + (payload.telefono || "No indicado"),
             "",
             "Comentario:",
             payload.comentario,
@@ -206,6 +258,7 @@
 
         const asunto = encodeURIComponent(window.CONFIG_BUZON.ASUNTO_CORREO);
         const cuerpo = encodeURIComponent(texto);
+
         window.location.href =
             "mailto:" +
             window.CONFIG_BUZON.CORREO_RESPALDO +
@@ -213,7 +266,7 @@
             "&body=" + cuerpo;
     }
 
-    // ---------- Submit ----------
+    // ---------- Manejo del submit ----------
     async function manejarSubmit(event) {
         event.preventDefault();
 
@@ -226,7 +279,7 @@
 
         if (!payload.comentario || payload.comentario.length < 10) {
             mostrarEstado("El comentario debe tener al menos 10 caracteres.", "error");
-            textareaMensaje.focus();
+            if (textareaMensaje) textareaMensaje.focus();
             return;
         }
 
@@ -236,11 +289,14 @@
 
         try {
             await enviarAlWebApp(payload);
+
             cerrarModal(modalEspera);
             abrirModal(modalExito);
+
             form.reset();
-            selectTipo.selectedIndex = 0;
-            selectCalificacion.selectedIndex = 0;
+            if (selectTipo) selectTipo.selectedIndex = 0;
+            if (selectCalificacion) selectCalificacion.selectedIndex = 0;
+            if (inputTelefonoPrefijo) inputTelefonoPrefijo.value = "506";
         } catch (error) {
             console.error("Error al enviar al Web App:", error);
             cerrarModal(modalEspera);
@@ -289,12 +345,18 @@
 
     // ---------- Init ----------
     function iniciar() {
-        console.log("app.js: iniciando…");
         aplicarTextos();
         poblarSelects();
+        configurarTelefono();
         configurarModales();
+
+        // Asegurar valor por defecto del prefijo al cargar
+        if (inputTelefonoPrefijo && !inputTelefonoPrefijo.value.trim()) {
+            inputTelefonoPrefijo.value =
+                (typeof window.TELEFONO_PREFIJO !== "undefined" && window.TELEFONO_PREFIJO) || "506";
+        }
+
         if (form) form.addEventListener("submit", manejarSubmit);
-        console.log("app.js: listo.");
     }
 
     if (document.readyState === "loading") {

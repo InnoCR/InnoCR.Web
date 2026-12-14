@@ -54,7 +54,15 @@
                 botonCerrar: "Cerrar",
             },
         },
+        placeholders: {
+            nombre: "Tu nombre",
+            correo: "tu@correo.com",
+            telefono: "8888-8888",
+            mensaje: "Cuéntanos tu experiencia o comparte tu sugerencia...",
+        },
     };
+
+    window.TELEFONO_PREFIJO = "506";
 
     window.OPCIONES_TIPO_COMENTARIO = [
         { value: "", label: "Selecciona una opción", disabled: true, selected: true },
