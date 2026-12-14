@@ -71,7 +71,29 @@ const App = {
         const grid = document.createElement("div");
         grid.className = "hub-contenido";
 
-        items.filter(p => p.activo).forEach(producto => {
+        const ordenEmprendedor = {
+            2: 1,  // Diseño de Marca
+            3: 2,  // Tarjeta de Presentación Web
+            16: 3, // Crear Catálogo
+            15: 4, // Generar enlace de WhatsApp
+            4: 5,  // Sitio Web
+            10: 6, // Software a Medida
+            11: 7, // Venta de Equipos
+            14: 8, // Cámaras de Vigilancia
+            12: 9, // Cotización de Repuestos
+            13: 10, // Soporte Técnico
+            5: 11, // Correo Corporativo
+            1: 12, // Asesoría Contable
+            7: 13, // Facturación Electrónica
+            6: 14, // Firma Digital
+            8: 15, // SICOP
+            9: 16  // Publicidad
+        };
+
+        items
+            .filter(p => p.activo)
+            .sort((a, b) => (ordenEmprendedor[a.id] || a.id + 100) - (ordenEmprendedor[b.id] || b.id + 100))
+            .forEach(producto => {
             const tarjeta = document.createElement("a");
             tarjeta.href = "#";
             tarjeta.className = "tarjeta-servicio";
@@ -184,6 +206,11 @@ const App = {
         });
 
         if (!producto) return;
+
+        if (producto.modo === "redireccion" && producto.url) {
+            window.location.assign(producto.url);
+            return;
+        }
 
         this.estado.productoActual = producto;
         this.estado.selecciones = {};

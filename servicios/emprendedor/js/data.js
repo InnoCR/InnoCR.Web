@@ -80,6 +80,7 @@ const CONFIG = {
                     descripcion: "Creamos la identidad visual de tu marca: logo, colores y tipografía.",
                     tag: "El logo es el rostro de tú negocio",
                     icono: "fa-solid fa-palette",
+                    orden: 2,
                     activo: true,
                     modo: "formulario",
                     campos: [
@@ -483,6 +484,193 @@ const CONFIG = {
                         }
                     ],
                     mensajeWhatsApp: "¡Hola! Tengo un proyecto de software a medida y quiero solicitar una cotización.\n\nTipo de solución: {tipoSoftware}\nPlataformas: {plataformasMoviles}\nUsuarios: {usuariosSoftware}\nFunciones que necesita: {funcionalidadesSoftware}\nIntegraciones: {integracionesSoftware}\nPlazo deseado: {plazoSoftware}\n\n¿Me pueden orientarme sobre el alcance y el costo del proyecto?"
+                },
+
+                // ---------- VENTA DE EQUIPOS ----------
+                {
+                    id: 11,
+                    titulo: "Venta de Equipos",
+                    descripcion: "Cotiza computadoras, impresoras, cajas registradoras y lectores de barras según las necesidades de tu negocio.",
+                    tag: "Equipo nuevo",
+                    icono: "fa-solid fa-desktop",
+                    orden: 11,
+                    activo: true,
+                    modo: "formulario",
+                    campos: [
+                        {
+                            id: 1, clave: "tipoEquipo", tipo: "text",
+                            label: "¿Qué equipo necesitás?", requerido: true,
+                            placeholder: "Ej: computadora, impresora, caja registradora o lector de barras"
+                        },
+                        {
+                            id: 2, clave: "cantidadEquipo", tipo: "text",
+                            label: "Cantidad aproximada", requerido: true,
+                            placeholder: "Ej: 2 computadoras"
+                        },
+                        {
+                            id: 3, clave: "usoEquipo", tipo: "text",
+                            label: "¿Para qué utilizarás el equipo?", requerido: true,
+                            placeholder: "Ej: facturación, oficina, punto de venta..."
+                        },
+                        {
+                            id: 4, clave: "presupuestoEquipo", tipo: "text",
+                            label: "Presupuesto estimado (opcional)", requerido: false,
+                            placeholder: "Ej: ₡300.000"
+                        },
+                        {
+                            id: 5, clave: "nombreEquipo", tipo: "text",
+                            label: "Nombre completo", requerido: true,
+                            placeholder: "Tu nombre"
+                        }
+                    ],
+                    mensajeWhatsApp: "¡Hola! Me llamo {nombreEquipo} y quiero cotizar equipo de cómputo.\n\nEquipos de interés: {tipoEquipo}\nCantidad aproximada: {cantidadEquipo}\nUso: {usoEquipo}\nPresupuesto estimado: {presupuestoEquipo}\n\n¿Me pueden ayudar a recomendarme los equipos que mejor se adapten?"
+                },
+
+                // ---------- REPUESTOS DE COMPUTADORAS ----------
+                {
+                    id: 12,
+                    titulo: "Cotización de Repuestos",
+                    descripcion: "Solicita cotización de teclados, pantallas y parlantes para computadoras.",
+                    tag: "Repuestos",
+                    icono: "fa-solid fa-screwdriver-wrench",
+                    orden: 14,
+                    activo: true,
+                    modo: "formulario",
+                    campos: [
+                        {
+                            id: 1, clave: "tipoRepuesto", tipo: "text",
+                            label: "¿Qué repuesto necesitás?", requerido: true,
+                            placeholder: "Ej: teclado, pantalla, parlantes o repuesto de lector de barras"
+                        },
+                        {
+                            id: 2, clave: "modeloEquipoRepuesto", tipo: "text",
+                            label: "Modelo o marca de la computadora (opcional)", requerido: false,
+                            placeholder: "Ej: HP ProBook 440 G8"
+                        },
+                        {
+                            id: 3, clave: "cantidadRepuestos", tipo: "text",
+                            label: "Cantidad requerida", requerido: true,
+                            placeholder: "Ej: 1 pantalla"
+                        },
+                        {
+                            id: 4, clave: "nombreRepuesto", tipo: "text",
+                            label: "Nombre completo", requerido: true,
+                            placeholder: "Tu nombre"
+                        }
+                    ],
+                    mensajeWhatsApp: "¡Hola! Me llamo {nombreRepuesto} y quiero cotizar repuestos de computadora.\n\nRepuestos: {tipoRepuesto}\nModelo o marca: {modeloEquipoRepuesto}\nCantidad: {cantidadRepuestos}\n\n¿Podrían confirmarme compatibilidad, disponibilidad y costo?"
+                },
+
+                // ---------- SOPORTE TÉCNICO ----------
+                {
+                    id: 13,
+                    titulo: "Soporte Técnico",
+                    descripcion: "Instalación de sistema operativo, cambio de disco duro o pantalla y aumento de memoria RAM.",
+                    tag: "Servicio técnico",
+                    icono: "fa-solid fa-laptop-medical",
+                    orden: 13,
+                    activo: true,
+                    modo: "formulario",
+                    campos: [
+                        {
+                            id: 1, clave: "tipoSoporte", tipo: "text",
+                            label: "¿Qué servicio necesitás?", requerido: true,
+                            placeholder: "Ej: instalación de sistema operativo, cambio de disco, pantalla o aumento de RAM"
+                        },
+                        {
+                            id: 2, clave: "modeloEquipoSoporte", tipo: "text",
+                            label: "Marca y modelo del equipo (opcional)", requerido: false,
+                            placeholder: "Ej: Dell Inspiron 15"
+                        },
+                        {
+                            id: 3, clave: "detalleSoporte", tipo: "text",
+                            label: "Cuéntanos el problema o la configuración deseada", requerido: true,
+                            placeholder: "Describe el servicio y cualquier detalle importante"
+                        },
+                        {
+                            id: 4, clave: "ubicacionSoporte", tipo: "text",
+                            label: "Ubicación para la instalación", requerido: true,
+                            placeholder: "Ej: Cañas, Guanacaste"
+                        },
+                        {
+                            id: 5, clave: "nombreSoporte", tipo: "text",
+                            label: "Nombre completo", requerido: true,
+                            placeholder: "Tu nombre"
+                        }
+                    ],
+                    mensajeWhatsApp: "¡Hola! Me llamo {nombreSoporte} y necesito soporte técnico.\n\nServicios: {tipoSoporte}\nEquipo: {modeloEquipoSoporte}\nDetalles: {detalleSoporte}\nUbicación: {ubicacionSoporte}\n\n¿Podrían cotizar el servicio y coordinar una cita?"
+                },
+
+                // ---------- CÁMARAS DE VIGILANCIA ----------
+                {
+                    id: 14,
+                    titulo: "Cámaras de Vigilancia",
+                    descripcion: "Cotiza y solicita la instalación de sistemas de cámaras para tu hogar o negocio.",
+                    tag: "Cotización e instalación",
+                    icono: "fa-solid fa-video",
+                    activo: true,
+                    modo: "formulario",
+                    campos: [
+                        {
+                            id: 1, clave: "tipoCamara", tipo: "checkbox-group",
+                            label: "¿Qué necesitás?", requerido: true,
+                            opciones: [
+                                { id: 1, nombre: "Cotización de cámaras" },
+                                { id: 2, nombre: "Instalación" },
+                                { id: 3, nombre: "Cotización e instalación" }
+                            ]
+                        },
+                        {
+                            id: 2, clave: "cantidadCamaras", tipo: "text",
+                            label: "Cantidad aproximada de cámaras", requerido: true,
+                            placeholder: "Ej: 4 cámaras"
+                        },
+                        {
+                            id: 3, clave: "tipoInstalacion", tipo: "modal-select",
+                            label: "¿Dónde se instalará?", requerido: true, multiple: false,
+                            opciones: [
+                                { id: 1, nombre: "Negocio" },
+                                { id: 2, nombre: "Casa o apartamento" },
+                                { id: 3, nombre: "Finca o propiedad" },
+                                { id: 4, nombre: "Otro" }
+                            ]
+                        },
+                        {
+                            id: 4, clave: "ubicacionCamara", tipo: "text",
+                            label: "Ubicación del proyecto", requerido: true,
+                            placeholder: "Ej: Cañas, Guanacaste"
+                        },
+                        {
+                            id: 5, clave: "nombreCamara", tipo: "text",
+                            label: "Nombre completo", requerido: true,
+                            placeholder: "Tu nombre"
+                        }
+                    ],
+                    mensajeWhatsApp: "¡Hola! Me llamo {nombreCamara} y quiero consultar por cámaras de vigilancia.\n\nNecesidad: {tipoCamara}\nCantidad aproximada: {cantidadCamaras}\nTipo de propiedad: {tipoInstalacion}\nUbicación: {ubicacionCamara}\n\n¿Me pueden ayudar con la cotización y coordinar la instalación?"
+                },
+
+                // ---------- ENLACES DE WHATSAPP ----------
+                {
+                    id: 15,
+                    titulo: "Generar enlace de WhatsApp",
+                    descripcion: "Crea un enlace con tu número y un mensaje listo para compartir.",
+                    tag: "Herramienta gratuita",
+                    icono: "fa-brands fa-whatsapp",
+                    activo: true,
+                    modo: "redireccion",
+                    url: "../enlace/index.html"
+                },
+
+                // ---------- CATÁLOGO DE PRODUCTOS ----------
+                {
+                    id: 16,
+                    titulo: "Crear catálogo de productos",
+                    descripcion: "Diseña un catálogo PDF con tus productos y datos de contacto.",
+                    tag: "Herramienta gratuita temporalmente",
+                    icono: "fa-solid fa-book-open",
+                    activo: true,
+                    modo: "redireccion",
+                    url: "../catalogo/index.html"
                 }
 
             ]
